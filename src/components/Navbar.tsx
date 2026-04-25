@@ -15,7 +15,7 @@ export default function Navbar() {
   return (
     <header style={{
       position: 'sticky', top: 0, zIndex: 40,
-      background: 'rgba(253,250,245,0.94)',
+      background: 'rgba(26,23,20,0.94)',
       backdropFilter: 'blur(10px)',
       borderBottom: '1px solid var(--border)',
     }}>
@@ -44,7 +44,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(o => !o)}
-          style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 10px', cursor: 'pointer', display: 'none', fontSize: 14, color: 'var(--tan-dark)' }}
+          style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 10px', cursor: 'pointer', display: 'none', fontSize: 14, color: 'var(--tan)' }}
           className="mobile-toggle"
           aria-label="Toggle menu"
         >
@@ -54,7 +54,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       {open && (
-        <div style={{ background: 'rgba(253,250,245,0.98)', borderBottom: '1px solid var(--border)', padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+        <div style={{ background: 'rgba(26,23,20,0.98)', borderBottom: '1px solid var(--border)', padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
           {links.map(({ to, label }) => (
             <NavLink
               key={to}
