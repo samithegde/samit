@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --tan:        #C9A97A;
-  --tan-light:  #F5ECD9;
-  --tan-mid:    #E8D5B0;
-  --tan-dark:   #8B6B3D;
-  --ink:        #1a1714;
-  --muted:      #7a6f63;
-  --border:     #e8ddd0;
+  --tan:        #D4B896;
+  --tan-light:  #2a2520;
+  --tan-mid:    #3d3530;
+  --tan-dark:   #A08050;
+  --ink:        #e8e4df;
+  --muted:      #9a8f82;
+  --border:     #3d3530;
 }
 
 html {
@@ -18,7 +18,7 @@ html {
 
 body {
   font-family: 'Roboto Slab', serif;
-  background: #fdfaf5;
+  background: #1a1714;
   color: var(--ink);
 }
 
@@ -29,8 +29,8 @@ body {
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar        { width: 4px; }
-::-webkit-scrollbar-track  { background: var(--tan-light); }
-::-webkit-scrollbar-thumb  { background: var(--tan); border-radius: 2px; }
+::-webkit-scrollbar-track  { background: #242220; }
+::-webkit-scrollbar-thumb  { background: var(--tan-mid); border-radius: 2px; }
 
 /* ── Floating wingdings bg ── */
 .bg-wings      { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; opacity: 0.035; }
@@ -83,7 +83,7 @@ body {
 
 /* ── Cards ── */
 .card {
-  background: #fff;
+  background: #242220;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.4rem 1.5rem;
@@ -91,7 +91,7 @@ body {
 }
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 32px rgba(139,107,61,0.09);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.3);
   border-color: var(--tan-mid);
 }
 
@@ -133,13 +133,13 @@ body {
   font-size: 12px;
   font-weight: 300;
   color: var(--muted);
-  background: #fff;
+  background: #242220;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
   cursor: pointer;
   text-decoration: none;
   font-family: 'Roboto Slab', serif;
 }
-.social-btn:hover { border-color: var(--tan); color: var(--tan-dark); background: var(--tan-light); }
+.social-btn:hover { border-color: var(--tan); color: var(--tan); background: var(--tan-light); }
 
 /* ── Blog rows ── */
 .blog-row {
@@ -164,7 +164,7 @@ body {
   border-radius: 10px;
   text-decoration: none;
   color: var(--ink);
-  background: #fff;
+  background: #242220;
   transition: border-color 0.2s, background 0.2s;
 }
 .contact-card:hover { border-color: var(--tan); background: var(--tan-light); }
@@ -179,7 +179,7 @@ input, textarea {
   font-family: 'Roboto Slab', serif;
   font-weight: 300;
   outline: none;
-  background: #fff;
+  background: #242220;
   color: var(--ink);
   transition: border-color 0.2s;
 }

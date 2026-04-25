@@ -36,7 +36,7 @@ export default function Home() {
 
       {/* Tagline */}
       <p className="fade-item" data-delay="0.2" style={{ fontSize: 16, fontWeight: 300, color: 'var(--muted)', maxWidth: 420, lineHeight: 1.8, marginBottom: '2.5rem' }}>
-        Software engineer and builder. I make things that live on the internet — from side projects to production systems.
+        Student at STL CHS. Software engineer and builder. I make things that live on the internet — from side projects to production systems.
       </p>
 
       {/* CTA buttons */}
