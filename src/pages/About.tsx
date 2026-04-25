@@ -66,9 +66,11 @@ export default function About() {
               <span className="wing" style={{ fontSize: 12, color: 'var(--tan)' }}>d</span> Profiles
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <a href="https://github.com/samithegde"      className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> github.com/samithegde</a>
-              <a href="https://devpost.com/samithegde"     className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> devpost.com/samithegde</a>
-              <a href="https://linkedin.com/in/samit-hegde-3b782b280/" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> linkedin.com/in/samit-hegde-3b782b280</a>
+              <a href="https://github.com/samithegde"      className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>d</span> github.com/samithegde</a>
+              <a href="https://devpost.com/samithegde"     className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>Ó</span> devpost.com/samithegde</a>
+              <a href="https://www.linkedin.com/in/samit-hegde-3b782b280/" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ÿ</span> linkedin.com/in/samit-hegde-3b782b280</a>
+              <a href="https://www.instagram.com/ssrrulesofl" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>✿</span> @ssrrulesofl</a>
+              <a href="https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>❍</span> Spotify Artist</a>
             </div>
           </div>
         </div>

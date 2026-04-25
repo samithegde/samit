@@ -62,6 +62,12 @@ export default function Home() {
         <a href="https://www.linkedin.com/in/samit-hegde-3b782b280/" className="social-btn" target="_blank" rel="noreferrer">
           <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>ÿ</span> LinkedIn
         </a>
+        <a href="https://www.instagram.com/ssrrulesofl" className="social-btn" target="_blank" rel="noreferrer">
+          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>✿</span> Instagram
+        </a>
+        <a href="https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE" className="social-btn" target="_blank" rel="noreferrer">
+          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>❍</span> Spotify
+        </a>
       </div>
 
       <WingDivider />
