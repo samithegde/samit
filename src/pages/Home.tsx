@@ -19,11 +19,10 @@ export default function Home() {
     <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem 4rem', position: 'relative' }}>
       <FloatingGlyphs count={12} className="home-glyphs" />
 
-      {/* Available badge */}
       <div className="fade-item" data-delay="0.06" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '2rem' }}>
         <span className="wing wing-pulse" style={{ fontSize: 12, color: 'var(--tan)' }}>●</span>
         <span style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300 }}>
-          Available for opportunities
+          WingDing Enthusiast
         </span>
       </div>
 
