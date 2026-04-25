@@ -1,5 +1,6 @@
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
+import { FloatingGlyphs, ScrollReveal } from '../components/WingAnimations'
 
 const experience = [
   { role: 'Social Media Manager', company: 'STL Robotics (8285T)', period: 'Aug 2025 – Present' },
@@ -30,7 +31,8 @@ export default function About() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem' }}>
+    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
+      <FloatingGlyphs count={10} className="page-glyphs" />
       <div className="accent-bar fade-item" data-delay="0.06" />
       <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
         About me

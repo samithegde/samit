@@ -16,9 +16,11 @@ export default function Footer() {
         © 2025 Samit Hegde
       </span>
       <div style={{ display: 'flex', gap: '1.25rem' }}>
-        <a href="https://github.com/samithegde"   className="ext-link" style={{ fontSize: 12 }}>GitHub</a>
-        <a href="https://devpost.com/samithegde"  className="ext-link" style={{ fontSize: 12 }}>Devpost</a>
         <a href="https://linkedin.com/in/samithegde" className="ext-link" style={{ fontSize: 12 }}>LinkedIn</a>
+        <a href="https://github.com/samithegde"   className="ext-link" style={{ fontSize: 12 }}>GitHub</a>
+        <a href="https://www.instagram.com/ssrrulesofl"   className="ext-link" style={{ fontSize: 12 }}>Instagram</a>
+        <a href="https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE"   className="ext-link" style={{ fontSize: 12 }}>Spotify</a>
+        <a href="https://devpost.com/samithegde"  className="ext-link" style={{ fontSize: 12 }}>Devpost</a>
       </div>
     </footer>
   )

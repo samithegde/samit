@@ -2,12 +2,13 @@ import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
+import { FloatingGlyphs, ScrollReveal } from '../components/WingAnimations'
 
 const recentItems = [
-  { label: 'HackMIT 2024 — Best Overall', type: 'Project', route: '/projects' },
-  { label: 'Why I love building small tools', type: 'Blog',    route: '/blog'     },
-  { label: 'Open-source CLI for devs',        type: 'Project', route: '/projects' },
-  { label: 'Go vs TypeScript for side projects', type: 'Blog', route: '/blog'     },
+  { label: 'SillyMouse - Logitech G502 Playground', type: 'Project', route: '/projects' },
+  { label: 'Chorely - Youth Freelancing', type: 'Project',    route: '/projects'     },
+  { label: 'Chichen Itza - Detail Shots',        type: 'Blog', route: 'https://www.instagram.com/p/DV_vJiqD5kA/?img_index=1' },
+  { label: 'This website! - samit hegde', type: 'Blog', route: '/about'     },
 ]
 
 export default function Home() {
@@ -15,7 +16,8 @@ export default function Home() {
   const nav = useNavigate()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem 4rem' }}>
+    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem 4rem', position: 'relative' }}>
+      <FloatingGlyphs count={12} className="home-glyphs" />
 
       {/* Available badge */}
       <div className="fade-item" data-delay="0.06" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '2rem' }}>
@@ -36,7 +38,7 @@ export default function Home() {
 
       {/* Tagline */}
       <p className="fade-item" data-delay="0.2" style={{ fontSize: 16, fontWeight: 300, color: 'var(--muted)', maxWidth: 420, lineHeight: 1.8, marginBottom: '2.5rem' }}>
-        Student at STL CHS. Software engineer and builder. I make things that live on the internet — from side projects to production systems.
+        Student at STL CHS. Software engineer, designer, musician. I make things that live on the internet.
       </p>
 
       {/* CTA buttons */}
@@ -58,14 +60,13 @@ export default function Home() {
         <a href="https://devpost.com/samithegde"  className="social-btn" target="_blank" rel="noreferrer">
           <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>Ó</span> Devpost
         </a>
-        <a href="https://linkedin.com/in/samithegde" className="social-btn" target="_blank" rel="noreferrer">
+        <a href="https://www.linkedin.com/in/samit-hegde-3b782b280/" className="social-btn" target="_blank" rel="noreferrer">
           <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>ÿ</span> LinkedIn
         </a>
       </div>
 
       <WingDivider />
 
-      {/* Recent activity */}
       <div className="fade-item" data-delay="0.4">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Recent activity

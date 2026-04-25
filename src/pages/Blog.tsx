@@ -1,4 +1,5 @@
 import { useFadeIn } from '../hooks/useFadeIn'
+import { FloatingGlyphs } from '../components/WingAnimations'
 
 interface Post {
   title: string
@@ -8,29 +9,9 @@ interface Post {
 
 const posts: Post[] = [
   {
-    title: 'Why I love building small tools',
-    excerpt: 'On the joy of making tiny, opinionated things that solve one problem really well.',
-    date: 'Dec 2024',
-  },
-  {
-    title: 'What I learned from 10 hackathons',
-    excerpt: 'Patterns, mistakes, and a few hard-won lessons from competing under pressure.',
-    date: 'Oct 2024',
-  },
-  {
-    title: 'Go vs TypeScript for side projects',
-    excerpt: 'A practical breakdown of when I reach for each, and why.',
-    date: 'Aug 2024',
-  },
-  {
-    title: 'The case for boring technology',
-    excerpt: 'Why I keep reaching for Postgres and Express instead of whatever\'s trendy.',
-    date: 'Jun 2024',
-  },
-  {
-    title: 'Reading code you didn\'t write',
-    excerpt: 'Strategies I use to understand unfamiliar codebases quickly.',
-    date: 'Apr 2024',
+    title: 'Reducing Our Carbon Footprint — Samit',
+    excerpt: '2 min read, for SVBF Youth.',
+    date: 'Jan. 2023',
   },
 ]
 
@@ -38,7 +19,8 @@ export default function Blog() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem' }}>
+    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
+      <FloatingGlyphs count={8} className="page-glyphs" />
 
       <div className="accent-bar fade-item" data-delay="0.06" />
       <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
@@ -52,8 +34,15 @@ export default function Blog() {
       </h2>
 
       <div className="fade-item" data-delay="0.2">
-        {posts.map(({ title, excerpt, date }) => (
-          <div key={title} className="blog-row">
+        {posts.map(({ title, excerpt, date }, i) => (
+          <a
+            key={title}
+            className="blog-row"
+            href={i === 0 ? "https://svbfyouth.medium.com/jnana-spandana-case-study-reducing-our-carbon-footprint-samit-b4a5787badc" : undefined}
+            target={i === 0 ? "_blank" : undefined}
+            rel={i === 0 ? "noopener noreferrer" : undefined}
+            style={{ textDecoration: 'none' }}
+          >
             <div>
               <span className="blog-title">{title}</span>
               <p style={{ fontSize: 12, fontWeight: 300, color: 'var(--muted)', marginTop: 4, lineHeight: 1.6 }}>
@@ -63,7 +52,7 @@ export default function Blog() {
             <span style={{ fontSize: 11, color: 'var(--tan)', fontWeight: 300, whiteSpace: 'nowrap' }}>
               {date}
             </span>
-          </div>
+          </a>
         ))}
       </div>
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useFadeIn } from '../hooks/useFadeIn'
+import { FloatingGlyphs } from '../components/WingAnimations'
 
 interface ContactLink {
   label: string
@@ -9,10 +10,10 @@ interface ContactLink {
 }
 
 const links: ContactLink[] = [
-  { label: 'Email',    value: 'samit@example.com',           href: 'mailto:samit@example.com',            icon: '*'  },
+  { label: 'Email',    value: 'samit.hegde2009@gmail.com',           href: 'mailto:samit.hegde2009@gmail.com',            icon: '*'  },
   { label: 'GitHub',   value: 'github.com/samithegde',        href: 'https://github.com/samithegde',       icon: 'd'  },
   { label: 'Devpost',  value: 'devpost.com/samithegde',       href: 'https://devpost.com/samithegde',      icon: 'Ó'  },
-  { label: 'LinkedIn', value: 'linkedin.com/in/samithegde',   href: 'https://linkedin.com/in/samithegde',  icon: 'ÿ'  },
+  { label: 'LinkedIn', value: 'linkedin.com/in/samit-hegde',   href: 'https://www.linkedin.com/in/samit-hegde-3b782b280/',  icon: 'ÿ'  },
 ]
 
 export default function Contact() {
@@ -23,7 +24,6 @@ export default function Contact() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    // Replace with your real form handler (e.g. Formspree, EmailJS)
     console.log('Form submitted:', form)
     setSent(true)
     setForm({ name: '', email: '', message: '' })
@@ -44,7 +44,7 @@ export default function Contact() {
       </h2>
 
       <p className="fade-item" data-delay="0.2" style={{ fontSize: 14, fontWeight: 300, color: 'var(--muted)', maxWidth: 400, lineHeight: 1.8, marginBottom: '2.5rem' }}>
-        Whether it's a job, a project idea, or just to say hi — I'm always happy to chat.
+        Hit me up! (please) (i need an internship)
       </p>
 
       {/* Profile link cards */}

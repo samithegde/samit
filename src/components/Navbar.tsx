@@ -23,7 +23,8 @@ export default function Navbar() {
 
         {/* Logo */}
         <NavLink to="/" style={{ textDecoration: 'none', color: 'var(--ink)', fontSize: 16, fontWeight: 500, letterSpacing: '0.02em', display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span className="wing" style={{ fontSize: 14, color: 'var(--tan)' }}>ò</span> SH
+          <span className="wing" style={{ fontSize: 14, color: 'var(--tan)' }}>ò</span>
+          <img src="/logo.png" alt="logo" style={{ height: 18 }} />
         </NavLink>
 
         {/* Desktop nav */}

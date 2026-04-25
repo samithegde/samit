@@ -1,4 +1,5 @@
 import { useFadeIn } from '../hooks/useFadeIn'
+import { FloatingGlyphs } from '../components/WingAnimations'
 
 interface Project {
   name: string
@@ -12,34 +13,44 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: 'ProjectAlpha',
-    description: 'A tool that does something really cool. Built at a hackathon over 24 hours. Won best overall at HackMIT 2024.',
-    tags: ['React','Node.js','OpenAI'],
-    github: 'https://github.com/samithegde',
-    devpost: 'https://devpost.com/samithegde',
+    name: 'SillyMouse',
+    description: 'A fun and interactive mouse tester, optimized for the Logitech G502.',
+    tags: ['React', 'TypeScript', 'Game'],
+    live: 'https://sillymouse.vercel.app/',
+    github: 'https://github.com/samithegde/mouse',
     icon: 'Ó',
   },
   {
-    name: 'DevTool CLI',
-    description: 'An open-source command-line utility that automates repetitive dev tasks. 200+ stars on GitHub.',
-    tags: ['Go','CLI','Open Source'],
-    github: 'https://github.com/samithegde',
+    name: 'Hack404',
+    description: 'Official website for Hack404, a student-run hackathon. Worked on applications, participant portal, etc.',
+    tags: ['Next.js', 'TypeScript', 'Hackathon'],
+    live: 'https://hack404.dev/',
+    github: 'https://github.com/PowerUnitYouthOrganization/hack404-2025',
     icon: 'ò',
   },
   {
-    name: 'NotesApp',
-    description: 'Minimalist markdown notes with instant sync. Built because I was unhappy with every other notes app.',
-    tags: ['Next.js','TypeScript','Supabase'],
-    github: 'https://github.com/samithegde',
-    live: 'https://example.com',
+    name: 'Chorely',
+    description: 'A collaborative app for finding errands around your city. Made for RecessHacks 2025',
+    tags: ['React', 'Hackathon', 'App'],
+    github: 'https://github.com/samithegde/chorely',
+    devpost: 'https://devpost.com/software/chorely-youth-freelancing',
     icon: '✦',
   },
   {
-    name: 'ML Experiment Tracker',
-    description: 'Lightweight alternative to Weights & Biases for tracking ML runs. Local-first, zero setup.',
-    tags: ['Python','SQLite','ML'],
-    github: 'https://github.com/samithegde',
+    name: 'Snak3d',
+    description: 'A simple 3D Snake game using the Three.js 3D library.',
+    tags: ['JavaScript', 'Game', '3D'],
+    live: 'https://samithegde.github.io/snak3d',
+    github: 'https://github.com/samithegde/snak3d',
     icon: 'ò',
+  },
+  {
+    name: 'GradeStats',
+    description: 'A tool to calculate and visualize your grades, made for YCDSB schools.',
+    tags: ['React', 'TypeScript', 'Tool'],
+    github: 'https://github.com/samithegde/GradeStats',
+    live: 'https://samithegde.github.io/GradeStats/',
+    icon: 'Ó',
   },
 ]
 
@@ -47,8 +58,8 @@ export default function Projects() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem' }}>
-
+    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
+      <FloatingGlyphs count={8} className="page-glyphs" />
       <div className="accent-bar fade-item" data-delay="0.06" />
       <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
         Projects
@@ -59,7 +70,6 @@ export default function Projects() {
       <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 200, letterSpacing: '-0.025em', lineHeight: 1.05, color: 'var(--tan)', marginBottom: '2.5rem' }}>
         built.&nbsp;<span className="wing wing-float" style={{ fontSize: '1.5rem' }}>Ó</span>
       </h2>
-
       <div className="fade-item" data-delay="0.2" style={{ display: 'grid', gap: 12 }}>
         {projects.map(({ name, description, tags, github, devpost, live, icon }) => (
           <div key={name} className="card">
@@ -83,7 +93,6 @@ export default function Projects() {
           </div>
         ))}
       </div>
-
       <div className="fade-item" data-delay="0.27" style={{ marginTop: '2rem', display: 'flex', gap: '1.25rem' }}>
         <a href="https://github.com/samithegde"  className="ext-link" target="_blank" rel="noreferrer">
           <span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> All repos on GitHub
