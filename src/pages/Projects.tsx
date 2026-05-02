@@ -29,6 +29,13 @@ const projects: Project[] = [
     icon: 'ò',
   },
   {
+    name: 'Memordle',
+    description: 'Colours flash for half a second, then vanish into memory.',
+    tags: ['Vite', 'TypeScript', 'HTML'],
+    live: 'https://memordle.vercel.app/',
+    icon: '✦',
+  },
+  {
     name: 'Chorely',
     description: 'A collaborative app for finding errands around your city. Made for RecessHacks 2025',
     tags: ['React', 'Hackathon', 'App'],

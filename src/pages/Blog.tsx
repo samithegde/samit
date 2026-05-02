@@ -13,6 +13,11 @@ const posts: Post[] = [
     excerpt: '2 min read, for SVBF Youth.',
     date: 'Jan. 2023',
   },
+  {
+    title: 'The Division of Class and Limits of Wealth',
+    excerpt: 'Written for ENG3UY class',
+    date: 'Apr. 2026',
+  }
 ]
 
 export default function Blog() {
@@ -39,10 +44,12 @@ export default function Blog() {
             key={title}
             className="blog-row"
             href={i === 0 ? "https://svbfyouth.medium.com/jnana-spandana-case-study-reducing-our-carbon-footprint-samit-b4a5787badc" : undefined}
+            href={i===1? "https://jumpshare.com/share/wnX9wrhjAavaZxNZVbGz" : undefined}
             target={i === 0 ? "_blank" : undefined}
             rel={i === 0 ? "noopener noreferrer" : undefined}
             style={{ textDecoration: 'none' }}
           >
+            
             <div>
               <span className="blog-title">{title}</span>
               <p style={{ fontSize: 12, fontWeight: 300, color: 'var(--muted)', marginTop: 4, lineHeight: 1.6 }}>
