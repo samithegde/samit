@@ -262,6 +262,100 @@ a, button, [role="button"], input, textarea, select {
   background: var(--tan-light);
 }
 
+.section-heading {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: var(--muted);
+}
+.section-heading.gold {
+  color: var(--tan);
+}
+
+.award-card,
+.volunteer-card {
+  padding: 1.35rem 1.5rem;
+  background: #242220;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.award-card:hover,
+.volunteer-card:hover {
+  border-color: var(--tan);
+}
+.award-title,
+.vol-role {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+.award-meta,
+.vol-meta,
+.exp-company {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.award-date,
+.vol-period,
+.exp-period {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--tan);
+  white-space: nowrap;
+}
+.award-description,
+.vol-details,
+.exp-details {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.vol-details {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1rem;
+}
+.vol-details li,
+.exp-details li {
+  list-style-type: disc;
+}
+.exp-company {
+  margin-top: 0.3rem;
+}
+
+.exp-card {
+  padding: 1.35rem 1.5rem;
+  background: #242220;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.exp-card:hover {
+  border-color: var(--tan);
+}
+.exp-role {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+}
+.exp-location {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.exp-company,
+.exp-location {
+  color: var(--ink);
+}
+.exp-details li {
+  list-style-type: disc;
+}
+
 /* ── External links ── */
 .ext-link {
   display: inline-flex;

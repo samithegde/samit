@@ -1,13 +1,145 @@
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
-import { FloatingGlyphs, ScrollReveal } from '../components/WingAnimations'
+import { FloatingGlyphs } from '../components/WingAnimations'
+
+const awards = [
+  {
+    title: 'Best Developer Tool | Clarity',
+    issuer: 'JAMHacks',
+    date: 'Jun 2026',
+    description: 'Your personal AI guide to the digital world.',
+  },
+  {
+    title: 'Ontario Volunteer Service Award',
+    issuer: 'Government of Ontario',
+    date: 'Apr 2026',
+    description: 'Recognized for volunteer contributions to community events.',
+  },
+]
+
 
 const experience = [
-  { role: 'Social Media Manager', company: 'STL Robotics (8285T)', period: 'Aug 2025 – Present' },
-  { role: 'Software Programmer', company: 'STL Robotics', period: 'Jun 2024 – Present, Richmond Hill, ON' },
-  { role: 'Web Developer', company: 'Hack404', period: 'Mar 2025 – Aug 2025, Ontario (Hybrid)' },
-  { role: 'General Member', company: 'Vaughan FBLA', period: 'Oct 2024 – Jun 2025, Remote' },
-  { role: 'General Member', company: 'Model United Nations', period: 'Oct 2023 – Jun 2024, Richmond Hill, ON' },
+  {
+    company: 'STL Robotics',
+    location: 'Richmond Hill, Ontario, Canada · On-site',
+    period: 'Jun 2024 – Present',
+    roles: [
+      {
+        title: 'Software Programmer',
+        period: 'Jun 2024 – Present',
+        details: [
+          'Built robotics competition software and tooling for team operations.',
+          'Supported the Launch Signature Event with control systems and demos.',
+        ],
+      },
+      {
+        title: 'Drive Team',
+        period: 'Jun 2024 – Mar 2026',
+        details: [
+          'Operated the robot during matches while directing strategy and timing.',
+          'Collaborated closely with designers and drivers for competition performance.',
+        ],
+      },
+      {
+        title: 'Computer Aided Design Engineer',
+        period: 'Dec 2025 – Present',
+        details: [
+          'Work with Autodesk Fusion 360 for mechanism design and project engineering.',
+          'Coordinate engineering tasks across robot systems and event preparations.',
+        ],
+      },
+      {
+        title: 'Social Media Manager (82855T Talos)',
+        period: 'Aug 2025 – Present',
+        details: [
+          'Lead content creation and promotion for team outreach and events.',
+          'Manage platforms to grow community engagement and program awareness.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'St. Theresa of Lisieux CHS Computer Science Club',
+    location: 'Richmond Hill, Ontario, Canada · On-site',
+    period: 'May 2026 – Present',
+    roles: [
+      {
+        title: 'President',
+        period: 'May 2026 – Present',
+        details: [
+          'Lead club activities, student mentorship, and technical workshops.',
+          'Guide projects in HTML, JavaScript, CSS, and Godot game development.',
+        ],
+      },
+      {
+        title: 'Executive',
+        period: 'Oct 2025 – Jun 2026',
+        details: [
+          'Supported student-led projects using Hack Club resources and tools.',
+          'Managed club operations, communications, and event coordination.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Hack404',
+    location: 'Ontario, Canada · Hybrid',
+    period: 'Mar 2025 – Aug 2025',
+    roles: [
+      {
+        title: 'Web Developer',
+        period: 'Mar 2025 – Aug 2025',
+        details: [
+          'Built the official hackathon website, participant portal, and event pages.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Vaughan FBLA',
+    location: 'Vaughan, Ontario, Canada · Remote',
+    period: 'Oct 2024 – Jun 2025',
+    roles: [
+      {
+        title: 'General Member',
+        period: 'Oct 2024 – Jun 2025',
+        details: [
+          'Participated in business leadership programs and team presentations.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Model United Nations',
+    location: 'Richmond Hill, Ontario, Canada · On-site',
+    period: 'Oct 2023 – Jun 2024',
+    roles: [
+      {
+        title: 'General Member',
+        period: 'Oct 2023 – Jun 2024',
+        details: [
+          'Developed public speaking, critical thinking, and debate skills.',
+        ],
+      },
+    ],
+  },
+]
+
+const volunteering = [
+  {
+    role: 'Volunteer',
+    organization: 'City of Vaughan',
+    period: 'Seasonal',
+    focus: 'Children',
+    details: ['Timekeeping and setup at Vaughan sports events.'],
+  },
+  {
+    role: 'Youth Member',
+    organization: 'Havyaka Association of the Americas',
+    period: 'Jul 2023 – Present · 3 yrs',
+    focus: 'Arts and Culture',
+    details: ['Emcee for events, deliver speeches, and design fliers.'],
+  },
 ]
 
 const education = [
@@ -75,22 +207,82 @@ export default function About() {
           </div>
         </div>
       </div>
+      <div className="fade-item" data-delay="0.24">
+        <p className="section-heading gold" style={{ marginBottom: '1rem' }}>Awards</p>
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          {awards.map(({ title, issuer, date, description }) => (
+            <article key={title} className="card award-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start' }}>
+                <div>
+                  <p className="award-title">{title}</p>
+                  <p className="award-meta">Issued by {issuer}</p>
+                </div>
+                <p className="award-date">{date}</p>
+              </div>
+              <p className="award-description">{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
       <WingDivider />
       <div className="fade-item" data-delay="0.27">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Experience
         </p>
-        {experience.map(({ role, company, period }) => (
-          <div key={role + company} style={{ padding: '1.25rem 0', borderTop: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'start', gap: '1rem' }}>
-            <div>
-              <p style={{ fontSize: 14, fontWeight: 400, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="wing" style={{ fontSize: 11, color: 'var(--tan)' }}>l</span>{role}
-              </p>
-              <p style={{ fontSize: 13, fontWeight: 300, color: 'var(--muted)', marginTop: 3 }}>{company}</p>
-            </div>
-            <p style={{ fontSize: 12, color: 'var(--tan)', fontWeight: 300, whiteSpace: 'nowrap' }}>{period}</p>
-          </div>
-        ))}
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          {experience.map(({ company, location, period, roles }) => (
+            <article key={company} className="card exp-card">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '1rem', alignItems: 'start' }}>
+                <div>
+                  <p className="exp-company">{company}</p>
+                  <p className="exp-location">{location}</p>
+                </div>
+                <p className="exp-period">{period}</p>
+              </div>
+              <div style={{ marginTop: '1.1rem', display: 'grid', gap: '1rem' }}>
+                {roles.map(({ title, period: rolePeriod, details }) => (
+                  <div key={title}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '1rem', alignItems: 'baseline' }}>
+                      <p className="exp-role">{title}</p>
+                      <p className="exp-period">{rolePeriod}</p>
+                    </div>
+                    {details?.length ? (
+                      <ul className="exp-details" style={{ marginLeft: '0.8rem' }}>
+                        {details.map((detail, index) => (
+                          <li key={index}>{detail}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <WingDivider />
+      <div className="fade-item" data-delay="0.31">
+        <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
+          Volunteering
+        </p>
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          {volunteering.map(({ role, organization, period, focus, details }) => (
+            <article key={role + organization} className="card volunteer-card">
+              <div style={{ display: 'grid', gap: '0.45rem' }}>
+                <p className="vol-role">{role}</p>
+                <p className="vol-meta">{organization} · {focus}</p>
+                <p className="vol-period">{period}</p>
+                {details?.length ? (
+                  <ul className="vol-details">
+                    {details.map((detail, idx) => (
+                      <li key={idx}>{detail}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
       <WingDivider />
       <div className="fade-item" data-delay="0.33">

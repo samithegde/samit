@@ -13,12 +13,12 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: 'SillyMouse',
-    description: 'A fun and interactive mouse tester, optimized for the Logitech G502.',
-    tags: ['React', 'TypeScript', 'Game'],
-    live: 'https://sillymouse.vercel.app/',
-    github: 'https://github.com/samithegde/mouse',
-    icon: 'Ó',
+    name: 'Clarity',
+    description: 'Your personal AI guide to the digital world | Best Developer Tool JAMHacks 10',
+    tags: ['Electron', 'React', 'Hackathon'],
+    github: 'https://github.com/samithegde/clarity',
+    devpost: 'https://devpost.com/software/clarity-evbi9r',
+    icon: '✦',
   },
   {
     name: 'Hack404',
@@ -34,6 +34,14 @@ const projects: Project[] = [
     tags: ['Vite', 'TypeScript', 'HTML'],
     live: 'https://memordle.vercel.app/',
     icon: '✦',
+  },
+  {
+    name: 'SillyMouse',
+    description: 'A fun and interactive mouse tester, optimized for the Logitech G502.',
+    tags: ['React', 'TypeScript', 'Game'],
+    live: 'https://sillymouse.vercel.app/',
+    github: 'https://github.com/samithegde/mouse',
+    icon: 'Ó',
   },
   {
     name: 'Chorely',

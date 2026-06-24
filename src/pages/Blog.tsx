@@ -17,6 +17,11 @@ const posts: Post[] = [
     title: 'The Division of Class and Limits of Wealth',
     excerpt: 'Written for ENG3UY class',
     date: 'Apr. 2026',
+  },
+  {
+    title: 'JAMHacks 10 | Best Developer Tool',
+    excerpt: 'While other apps make you switch between tabs, Clarity is already there.',
+    date: 'Jun. 2026',
   }
 ]
 
@@ -43,10 +48,15 @@ export default function Blog() {
           <a
             key={title}
             className="blog-row"
-            href={i === 0 ? "https://svbfyouth.medium.com/jnana-spandana-case-study-reducing-our-carbon-footprint-samit-b4a5787badc" : undefined}
-            href={i===1? "https://jumpshare.com/share/wnX9wrhjAavaZxNZVbGz" : undefined}
-            target={i === 0 ? "_blank" : undefined}
-            rel={i === 0 ? "noopener noreferrer" : undefined}
+            href={
+              i === 0
+                ? 'https://svbfyouth.medium.com/jnana-spandana-case-study-reducing-our-carbon-footprint-samit-b4a5787badc'
+                : i === 1
+                ? 'https://jumpshare.com/share/wnX9wrhjAavaZxNZVbGz'
+                : 'https://www.linkedin.com/feed/update/urn:li:activity:7475300885968093184/'
+            }
+            target="_blank"
+            rel="noopener noreferrer"
             style={{ textDecoration: 'none' }}
           >
             

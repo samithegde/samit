@@ -5,10 +5,10 @@ import WingDivider from '../components/WingDivider'
 import { FloatingGlyphs, ScrollReveal } from '../components/WingAnimations'
 
 const recentItems = [
+  { label: 'JAMHacks 10 | Best Developer Tool', type: 'Blog', route: 'https://www.linkedin.com/feed/update/urn:li:activity:7475300885968093184/' },
   { label: 'SillyMouse - Logitech G502 Playground', type: 'Project', route: '/projects' },
   { label: 'Chorely - Youth Freelancing', type: 'Project',    route: '/projects'     },
   { label: 'Chichen Itza - Detail Shots',        type: 'Blog', route: 'https://www.instagram.com/p/DV_vJiqD5kA/?img_index=1' },
-  { label: 'This website! - samit hegde', type: 'Blog', route: '/about'     },
 ]
 
 export default function Home() {
