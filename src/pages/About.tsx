@@ -1,6 +1,5 @@
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
-import { FloatingGlyphs } from '../components/WingAnimations'
 
 const awards = [
   {
@@ -163,19 +162,21 @@ export default function About() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
-      <FloatingGlyphs count={10} className="page-glyphs" />
-      <div className="accent-bar fade-item" data-delay="0.06" />
-      <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
+    <main className="editorial-page about-page">
+      <header className="editorial-heading">
+        <div className="accent-bar fade-item" data-delay="0.06" />
+        <p className="editorial-kicker fade-item" data-delay="0.06">
         About me
-      </p>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.05, marginBottom: '0.2rem' }}>
-        Samit Hegde
-      </h2>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(1.2rem,4vw,2.5rem)', fontWeight: 200, letterSpacing: '-0.025em', lineHeight: 1.05, color: 'var(--tan)', marginBottom: '2.5rem' }}>
-        Student at St. Theresa of Lisieux Catholic High School
-      </h2>
-      <div className="fade-item" data-delay="0.2" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '3rem' }}>
+        </p>
+        <h1 className="editorial-title fade-item" data-delay="0.13">
+          <span>Samit</span>
+          <span>Hegde</span>
+        </h1>
+        <h2 className="editorial-subtitle fade-item" data-delay="0.13">
+          Student at St. Theresa of Lisieux Catholic High School
+        </h2>
+      </header>
+      <section className="about-overview fade-item" data-delay="0.2">
         <div>
           <p style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.85, color: 'var(--muted)', marginBottom: '1.2rem' }}>
             I am a high school student and aspiring software engineer with experience in robotics, web development, and leadership. I enjoy building real-world projects, competing in hackathons, and contributing to my school and community through clubs and organizations.
@@ -206,8 +207,8 @@ export default function About() {
             </div>
           </div>
         </div>
-      </div>
-      <div className="fade-item" data-delay="0.24">
+      </section>
+      <section className="editorial-section fade-item" data-delay="0.24">
         <p className="section-heading gold" style={{ marginBottom: '1rem' }}>Awards</p>
         <div style={{ display: 'grid', gap: '1rem' }}>
           {awards.map(({ title, issuer, date, description }) => (
@@ -223,9 +224,9 @@ export default function About() {
             </article>
           ))}
         </div>
-      </div>
+      </section>
       <WingDivider />
-      <div className="fade-item" data-delay="0.27">
+      <section className="editorial-section fade-item" data-delay="0.27">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Experience
         </p>
@@ -259,9 +260,9 @@ export default function About() {
             </article>
           ))}
         </div>
-      </div>
+      </section>
       <WingDivider />
-      <div className="fade-item" data-delay="0.31">
+      <section className="editorial-section fade-item" data-delay="0.31">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Volunteering
         </p>
@@ -283,14 +284,14 @@ export default function About() {
             </article>
           ))}
         </div>
-      </div>
+      </section>
       <WingDivider />
-      <div className="fade-item" data-delay="0.33">
+      <section className="editorial-section fade-item" data-delay="0.33">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Education
         </p>
         {education.map(({ school, degree, period, details }) => (
-          <div key={school} style={{ padding: '1.25rem 0', borderTop: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'start', gap: '1rem' }}>
+          <div key={school} className="resume-row">
             <div>
               <p style={{ fontSize: 14, fontWeight: 400, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span className="wing" style={{ fontSize: 11, color: 'var(--tan)' }}>l</span>{school}
@@ -300,14 +301,14 @@ export default function About() {
             <p style={{ fontSize: 12, color: 'var(--tan)', fontWeight: 300, whiteSpace: 'nowrap' }}>{period}</p>
           </div>
         ))}
-      </div>
+      </section>
       <WingDivider />
-      <div className="fade-item" data-delay="0.39">
+      <section className="editorial-section fade-item" data-delay="0.39">
         <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
           Certifications
         </p>
         {certifications.map(({ name, issuer, date }) => (
-          <div key={name} style={{ padding: '1.25rem 0', borderTop: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'start', gap: '1rem' }}>
+          <div key={name} className="resume-row">
             <div>
               <p style={{ fontSize: 14, fontWeight: 400, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span className="wing" style={{ fontSize: 11, color: 'var(--tan)' }}>l</span>{name}
@@ -317,7 +318,7 @@ export default function About() {
             <p style={{ fontSize: 12, color: 'var(--tan)', fontWeight: 300, whiteSpace: 'nowrap' }}>{date}</p>
           </div>
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }

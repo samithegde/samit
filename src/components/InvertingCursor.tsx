@@ -1,13 +1,47 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function InvertingCursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 })
+  const cursorRef = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    let targetX = 0
+    let targetY = 0
+    let currentX = 0
+    let currentY = 0
+    let hasPosition = false
+    let animationFrame = 0
+
+    const animate = () => {
+      animationFrame = 0
+      const cursor = cursorRef.current
+      if (!cursor) return
+
+      if (!hasPosition) {
+        currentX = targetX
+        currentY = targetY
+        hasPosition = true
+      } else {
+        currentX += (targetX - currentX) * 0.28
+        currentY += (targetY - currentY) * 0.28
+      }
+
+      cursor.style.left = `${currentX}px`
+      cursor.style.top = `${currentY}px`
+
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        animationFrame = requestAnimationFrame(animate)
+      } else {
+        currentX = targetX
+        currentY = targetY
+      }
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY })
+      targetX = e.clientX
+      targetY = e.clientY
       setIsVisible(true)
+      if (!animationFrame) animationFrame = requestAnimationFrame(animate)
     }
 
     const handleMouseLeave = () => setIsVisible(false)
@@ -21,27 +55,16 @@ export default function InvertingCursor() {
       document.removeEventListener('mousemove', handleMouseMove)
       document.body.removeEventListener('mouseleave', handleMouseLeave)
       document.body.removeEventListener('mouseenter', handleMouseEnter)
+      if (animationFrame) cancelAnimationFrame(animationFrame)
     }
   }, [])
 
   return (
     <div
-      className="inverting-cursor"
+      ref={cursorRef}
+      className="glass-cursor"
       style={{
-        position: 'fixed',
-        left: position.x,
-        top: position.y,
-        width: '24px',
-        height: '24px',
-        borderRadius: '50%',
-        pointerEvents: 'none',
-        zIndex: 99999,
-        transform: 'translate(-50%, -50%)',
-        mixBlendMode: 'difference',
-        background: '#ffffff',
-        boxShadow: '0 0 8px 2px rgba(255,255,255,0.3)',
         opacity: isVisible ? 1 : 0,
-        transition: 'opacity 0.2s ease',
       }}
     />
   )

@@ -8,19 +8,8 @@ export default function Footer() {
   ]
 
   return (
-    <footer style={{
-      borderTop: '1px solid var(--border)',
-      padding: '1.5rem 1.5rem 2rem',
-      maxWidth: 820,
-      margin: '0 auto',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: '1rem',
-      position: 'relative',
-      zIndex: 1,
-    }}>
-      <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+    <footer className="site-footer">
+      <div className="site-footer-links">
         {socialLinks.map(({ label, href, icon }) => (
           <a
             key={label}
@@ -29,14 +18,13 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            style={{ padding: '8px 14px' }}
           >
             <span className="wing" style={{ fontSize: 14, color: 'var(--tan)' }}>{icon}</span>
             <span>{label}</span>
           </a>
         ))}
       </div>
-      <span style={{ fontSize: 11, fontWeight: 300, color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 6, marginTop: '0.5rem' }}>
+      <span className="site-footer-credit">
         <span className="wing" style={{ fontSize: 9, color: 'var(--tan-mid)' }}>✦</span>
         © 2025 Samit Hegde
       </span>

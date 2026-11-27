@@ -1,5 +1,4 @@
 import { useFadeIn } from '../hooks/useFadeIn'
-import { FloatingGlyphs } from '../components/WingAnimations'
 
 interface Post {
   title: string
@@ -29,21 +28,16 @@ export default function Blog() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
-      <FloatingGlyphs count={8} className="page-glyphs" />
+    <main className="editorial-page blog-page">
+      <header className="editorial-heading">
+        <div className="accent-bar fade-item" data-delay="0.06" />
+        <p className="editorial-kicker fade-item" data-delay="0.06">Blog</p>
+        <h1 className="editorial-title fade-item" data-delay="0.13">
+          Writing &amp;<br />notes.<span className="wing wing-float editorial-title-mark" aria-hidden="true">✦</span>
+        </h1>
+      </header>
 
-      <div className="accent-bar fade-item" data-delay="0.06" />
-      <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
-        Blog
-      </p>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.05, marginBottom: '0.2rem' }}>
-        Writing &amp;
-      </h2>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 200, letterSpacing: '-0.025em', lineHeight: 1.05, color: 'var(--tan)', marginBottom: '2.5rem' }}>
-        notes.&nbsp;<span className="wing wing-float" style={{ fontSize: '1.5rem' }}>✦</span>
-      </h2>
-
-      <div className="fade-item" data-delay="0.2">
+      <section className="blog-content fade-item" data-delay="0.2">
         {posts.map(({ title, excerpt, date }, i) => (
           <a
             key={title}
@@ -57,26 +51,24 @@ export default function Blog() {
             }
             target="_blank"
             rel="noopener noreferrer"
-            style={{ textDecoration: 'none' }}
           >
-            
-            <div>
-              <span className="blog-title">{title}</span>
-              <p style={{ fontSize: 12, fontWeight: 300, color: 'var(--muted)', marginTop: 4, lineHeight: 1.6 }}>
+            <div className="blog-entry">
+              <h2 className="blog-title">{title}</h2>
+              <p className="blog-excerpt">
                 {excerpt}
               </p>
             </div>
-            <span style={{ fontSize: 11, color: 'var(--tan)', fontWeight: 300, whiteSpace: 'nowrap' }}>
+            <span className="blog-date">
               {date}
             </span>
           </a>
         ))}
-      </div>
+        <p className="blog-note fade-item" data-delay="0.27">
+          <span className="wing" aria-hidden="true">✦</span>
+          More posts coming soon.
+        </p>
+      </section>
 
-      <p className="fade-item" data-delay="0.27" style={{ fontSize: 12, fontWeight: 300, color: 'var(--border)', marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span className="wing" style={{ fontSize: 11, color: 'var(--tan-mid)' }}>✦</span>
-        More posts coming soon.
-      </p>
-    </div>
+    </main>
   )
 }

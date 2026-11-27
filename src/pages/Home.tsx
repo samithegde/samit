@@ -1,92 +1,134 @@
-import { useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
-import { useFadeIn } from '../hooks/useFadeIn'
-import WingDivider from '../components/WingDivider'
-import { FloatingGlyphs, ScrollReveal } from '../components/WingAnimations'
+import { NavLink, useLocation } from 'react-router-dom'
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { handleArrowKeyNavigation } from '../utils/arrowKeyNavigation'
 
-const recentItems = [
-  { label: 'JAMHacks 10 | Best Developer Tool', type: 'Blog', route: 'https://www.linkedin.com/feed/update/urn:li:activity:7475300885968093184/' },
-  { label: 'SillyMouse - Logitech G502 Playground', type: 'Project', route: '/projects' },
-  { label: 'Chorely - Youth Freelancing', type: 'Project',    route: '/projects'     },
-  { label: 'Chichen Itza - Detail Shots',        type: 'Blog', route: 'https://www.instagram.com/p/DV_vJiqD5kA/?img_index=1' },
+type LayerOffset = { x: number; y: number }
+type ActiveDrag = { key: string; pointerId: number; startX: number; startY: number; offset: LayerOffset }
+
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function Home() {
-  useFadeIn()
-  const nav = useNavigate()
+  const { pathname } = useLocation()
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
+  const [layerOffsets, setLayerOffsets] = useState<Record<string, LayerOffset>>({})
+  const [draggingKey, setDraggingKey] = useState<string | null>(null)
+  const [hasInteracted, setHasInteracted] = useState(false)
+  const activeDrag = useRef<ActiveDrag | null>(null)
+  const activeIndex = Math.max(0, links.findIndex(({ to }) => to === pathname))
+  const selectedIndex = hoveredIndex ?? focusedIndex ?? activeIndex
+  const date = new Date()
+  const formattedDate = date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
+  const dateTime = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+
+  const renderLayer = (key: string, className: string) => {
+    const offset = layerOffsets[key] ?? { x: 0, y: 0 }
+    const style = { '--drag-x': `${offset.x}px`, '--drag-y': `${offset.y}px` } as CSSProperties
+
+    const startDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
+      if (event.button !== 0) return
+      event.preventDefault()
+      event.currentTarget.setPointerCapture(event.pointerId)
+      activeDrag.current = {
+        key,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        offset,
+      }
+      setHasInteracted(true)
+      setDraggingKey(key)
+    }
+
+    const moveDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
+      const drag = activeDrag.current
+      if (!drag || drag.pointerId !== event.pointerId) return
+      setLayerOffsets((current) => ({
+        ...current,
+        [key]: {
+          x: drag.offset.x + event.clientX - drag.startX,
+          y: drag.offset.y + event.clientY - drag.startY,
+        },
+      }))
+    }
+
+    const endDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
+      if (activeDrag.current?.pointerId !== event.pointerId) return
+      activeDrag.current = null
+      setDraggingKey(null)
+      setLayerOffsets((current) => ({ ...current, [key]: { x: 0, y: 0 } }))
+    }
+
+    return (
+      <span
+        key={key}
+        className={className}
+        aria-hidden="true"
+        style={style}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
+        samit hegde
+      </span>
+    )
+  }
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem 4rem', position: 'relative' }}>
-      <FloatingGlyphs count={12} className="home-glyphs" />
+    <main className="home-page">
+      <header className="home-topline">
+        <NavLink to="/" className="home-mark">Home <span aria-hidden="true">⟶</span></NavLink>
+        <time className="date-label" dateTime={dateTime}>{formattedDate}</time>
+      </header>
 
-      <div className="fade-item" data-delay="0.06" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '2rem' }}>
-        <span className="wing wing-pulse" style={{ fontSize: 12, color: 'var(--tan)' }}>●</span>
-        <span style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300 }}>
-          WingDing Enthusiast
+      <section className="home-hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" className={`hero-name${draggingKey ? ' is-dragging' : ''}${hasInteracted ? ' has-interacted' : ''}`} aria-label="Samit Hegde">
+          {renderLayer('back', 'hero-shadow hero-shadow-back')}
+          {renderLayer('mid', 'hero-shadow hero-shadow-mid')}
+          {renderLayer('front', 'hero-front')}
+          {renderLayer('lower', 'hero-shadow hero-shadow-mid hero-shadow-lower')}
+          {renderLayer('lowest', 'hero-shadow hero-shadow-back hero-shadow-lowest')}
+          <span className="hero-dots" aria-hidden="true"><i /><i /><i /></span>
+        </h1>
+        <p className="home-intro">Student at STL CHS. Software engineer, designer, musician. I make things that live on the internet.</p>
+      </section>
+
+      <nav className="home-nav" aria-label="Main navigation" onKeyDown={handleArrowKeyNavigation}>
+        <span
+          className="home-nav-indicator"
+          aria-hidden="true"
+          style={{ transform: `translateY(${selectedIndex * 1.2}em)` }}
+        >
+          &gt;
         </span>
-      </div>
-
-      {/* Hero name */}
-      <h1 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(3.2rem,9vw,6rem)', fontWeight: 700, lineHeight: 1.0, letterSpacing: '-0.025em', marginBottom: '0.3rem' }}>
-        Samit
-      </h1>
-      <h1 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(3.2rem,9vw,6rem)', fontWeight: 200, lineHeight: 1.0, letterSpacing: '-0.025em', color: 'var(--tan)', marginBottom: '1.8rem' }}>
-        Hegde.
-        <span className="wing wing-float" style={{ fontSize: 'clamp(1.5rem,3vw,2.5rem)', marginLeft: '0.4rem', color: 'var(--tan)' }}>«</span>
-      </h1>
-
-      {/* Tagline */}
-      <p className="fade-item" data-delay="0.2" style={{ fontSize: 16, fontWeight: 300, color: 'var(--muted)', maxWidth: 420, lineHeight: 1.8, marginBottom: '2.5rem' }}>
-        Student at STL CHS. Software engineer, designer, musician. I make things that live on the internet.
-      </p>
-
-      {/* CTA buttons */}
-      <div className="fade-item" data-delay="0.27" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: '4rem' }}>
-        <button className="btn-primary" onClick={() => nav('/projects')}>
-          <span className="wing" style={{ fontSize: 12 }}>Ó</span> View projects
-        </button>
-        <button className="btn-secondary" onClick={() => nav('/contact')}>
-          Get in touch
-        </button>
-      </div>
-
-      {/* Social links */}
-      <div className="fade-item" data-delay="0.34" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: '5rem' }}>
-        <span style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--border)', textTransform: 'uppercase', fontWeight: 300 }}>Find me</span>
-        <a href="https://github.com/samithegde"   className="social-btn" target="_blank" rel="noreferrer">
-          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>d</span> GitHub
-        </a>
-        <a href="https://devpost.com/samithegde"  className="social-btn" target="_blank" rel="noreferrer">
-          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>Ó</span> Devpost
-        </a>
-        <a href="https://www.linkedin.com/in/samit-hegde-3b782b280/" className="social-btn" target="_blank" rel="noreferrer">
-          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>ÿ</span> LinkedIn
-        </a>
-        <a href="https://www.instagram.com/ssrrulesofl" className="social-btn" target="_blank" rel="noreferrer">
-          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>✿</span> Instagram
-        </a>
-        <a href="https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE" className="social-btn" target="_blank" rel="noreferrer">
-          <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>❍</span> Spotify
-        </a>
-      </div>
-
-      <WingDivider />
-
-      <div className="fade-item" data-delay="0.4">
-        <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '1.25rem' }}>
-          Recent activity
-        </p>
-        <div>
-          {recentItems.map(({ label, type, route }) => (
-            <div key={label} className="blog-row" onClick={() => nav(route)}>
-              <span className="blog-title">{label}</span>
-              <span className="wing" style={{ fontSize: 11, color: 'var(--tan)' }}>
-                {type === 'Project' ? 'Ó' : '✦'}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+        {links.map(({ to, label }, index) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) =>
+              `home-nav-link${isActive ? ' is-active' : ''}${selectedIndex === index ? ' is-highlighted' : ''}`
+            }
+            onMouseEnter={() => setHoveredIndex(index)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            onFocus={() => setFocusedIndex(index)}
+            onBlur={() => setFocusedIndex(null)}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+    </main>
   )
 }

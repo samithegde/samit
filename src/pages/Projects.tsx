@@ -1,5 +1,4 @@
 import { useFadeIn } from '../hooks/useFadeIn'
-import { FloatingGlyphs } from '../components/WingAnimations'
 
 interface Project {
   name: string
@@ -73,42 +72,38 @@ export default function Projects() {
   useFadeIn()
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto', padding: '5.5rem 1.5rem', position: 'relative' }}>
-      <FloatingGlyphs count={8} className="page-glyphs" />
-      <div className="accent-bar fade-item" data-delay="0.06" />
-      <p className="fade-item" data-delay="0.06" style={{ fontSize: 11, letterSpacing: '0.14em', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 300, marginBottom: '0.75rem' }}>
-        Projects
-      </p>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.05, marginBottom: '0.2rem' }}>
-        Things I've
-      </h2>
-      <h2 className="fade-item" data-delay="0.13" style={{ fontSize: 'clamp(2.4rem,7vw,4.5rem)', fontWeight: 200, letterSpacing: '-0.025em', lineHeight: 1.05, color: 'var(--tan)', marginBottom: '2.5rem' }}>
-        built.&nbsp;<span className="wing wing-float" style={{ fontSize: '1.5rem' }}>Ó</span>
-      </h2>
-      <div className="fade-item" data-delay="0.2" style={{ display: 'grid', gap: 12 }}>
+    <main className="editorial-page projects-page">
+      <header className="editorial-heading">
+        <div className="accent-bar fade-item" data-delay="0.06" />
+        <p className="editorial-kicker fade-item" data-delay="0.06">Projects</p>
+        <h1 className="editorial-title fade-item" data-delay="0.13">
+          Things I've<br />built.<span className="wing wing-float editorial-title-mark" aria-hidden="true">Ó</span>
+        </h1>
+      </header>
+      <div className="project-list fade-item" data-delay="0.2">
         {projects.map(({ name, description, tags, github, devpost, live, icon }) => (
-          <div key={name} className="card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
-              <h3 style={{ fontSize: 15, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="wing" style={{ fontSize: 13, color: 'var(--tan)' }}>{icon}</span>
+          <article key={name} className="project-row">
+            <div className="project-heading">
+              <h2>
+                <span className="wing project-icon" aria-hidden="true">{icon}</span>
                 {name}
-              </h3>
-              <div style={{ display: 'flex', gap: 10 }}>
+              </h2>
+            </div>
+            <div className="project-detail">
+              <p className="project-description">{description}</p>
+              <div className="project-links">
                 {github  && <a href={github}  className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">GitHub</a>}
                 {devpost && <a href={devpost} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Devpost</a>}
                 {live    && <a href={live}    className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Live</a>}
               </div>
+              <div className="project-tags">
+                {tags.map(t => <span key={t} className="tag">{t}</span>)}
+              </div>
             </div>
-            <p style={{ fontSize: 13, fontWeight: 300, color: 'var(--muted)', lineHeight: 1.75, marginBottom: '1rem' }}>
-              {description}
-            </p>
-            <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-              {tags.map(t => <span key={t} className="tag">{t}</span>)}
-            </div>
-          </div>
+          </article>
         ))}
       </div>
-      <div className="fade-item" data-delay="0.27" style={{ marginTop: '2rem', display: 'flex', gap: '1.25rem' }}>
+      <div className="project-profiles fade-item" data-delay="0.27">
         <a href="https://github.com/samithegde"  className="ext-link" target="_blank" rel="noreferrer">
           <span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> All repos on GitHub
         </a>
@@ -116,6 +111,6 @@ export default function Projects() {
           <span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ü</span> Devpost profile
         </a>
       </div>
-    </div>
+    </main>
   )
 }
