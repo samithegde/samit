@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 
 export default function InvertingCursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
+  const overTextFieldRef = useRef(false)
   const [isVisible, setIsVisible] = useState(false)
+  const [isOverTextField, setIsOverTextField] = useState(false)
 
   useEffect(() => {
     let targetX = 0
@@ -40,6 +42,12 @@ export default function InvertingCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       targetX = e.clientX
       targetY = e.clientY
+      const target = document.elementFromPoint(e.clientX, e.clientY)
+      const overTextField = target instanceof Element && Boolean(target.closest('input, textarea, [contenteditable="true"]'))
+      if (overTextField !== overTextFieldRef.current) {
+        overTextFieldRef.current = overTextField
+        setIsOverTextField(overTextField)
+      }
       setIsVisible(true)
       if (!animationFrame) animationFrame = requestAnimationFrame(animate)
     }
@@ -62,7 +70,7 @@ export default function InvertingCursor() {
   return (
     <div
       ref={cursorRef}
-      className="glass-cursor"
+      className={`glass-cursor${isOverTextField ? ' is-text-field' : ''}`}
       style={{
         opacity: isVisible ? 1 : 0,
       }}

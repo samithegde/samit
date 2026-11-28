@@ -80,9 +80,9 @@ export default function Projects() {
           Things I've<br />built.<span className="wing wing-float editorial-title-mark" aria-hidden="true">Ó</span>
         </h1>
       </header>
-      <div className="project-list fade-item" data-delay="0.2">
-        {projects.map(({ name, description, tags, github, devpost, live, icon }) => (
-          <article key={name} className="project-row">
+      <div className="project-list">
+        {projects.map(({ name, description, tags, github, devpost, live, icon }, index) => (
+          <article key={name} className="project-row fade-item" data-delay={String(Math.min(0.08 + index * 0.08, 0.32))}>
             <div className="project-heading">
               <h2>
                 <span className="wing project-icon" aria-hidden="true">{icon}</span>

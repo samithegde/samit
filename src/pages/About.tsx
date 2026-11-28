@@ -202,8 +202,7 @@ export default function About() {
               <a href="https://github.com/samithegde"      className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>d</span> github.com/samithegde</a>
               <a href="https://devpost.com/samithegde"     className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>Ó</span> devpost.com/samithegde</a>
               <a href="https://www.linkedin.com/in/samit-hegde-3b782b280/" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>ÿ</span> linkedin.com/in/samit-hegde-3b782b280</a>
-              <a href="https://www.instagram.com/ssrrulesofl" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>✿</span> @ssrrulesofl</a>
-              <a href="https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>❍</span> Spotify Artist</a>
+              <a href="https://www.instagram.com/ssrsfl" className="ext-link" target="_blank" rel="noreferrer"><span className="wing" style={{ fontSize: 10, color: 'var(--tan)' }}>✿</span> @ssrsfl</a>
             </div>
           </div>
         </div>

@@ -20,7 +20,7 @@ export default function Navbar() {
         {/* Logo */}
         <NavLink to="/" className="site-brand">
           <span className="wing" style={{ fontSize: 14, color: 'var(--tan)' }}>ò</span>
-          <img src="/logo.png" alt="logo" style={{ height: 18 }} />
+          <span className="site-logo" role="img" aria-label="logo" />
         </NavLink>
 
         {/* Desktop nav */}

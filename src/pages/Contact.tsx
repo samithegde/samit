@@ -13,8 +13,7 @@ const links: ContactLink[] = [
   { label: 'GitHub',   value: 'github.com/samithegde',        href: 'https://github.com/samithegde',       icon: 'd'  },
   { label: 'Devpost',  value: 'devpost.com/samithegde',       href: 'https://devpost.com/samithegde',      icon: 'Ó'  },
   { label: 'LinkedIn', value: 'linkedin.com/in/samit-hegde',   href: 'https://www.linkedin.com/in/samit-hegde-3b782b280/',  icon: 'ÿ'  },
-  { label: 'Instagram',value: '@ssrrulesofl',              href: 'https://www.instagram.com/ssrrulesofl', icon: '✿'  },
-  { label: 'Spotify',  value: 'Artist Page',                href: 'https://open.spotify.com/artist/2mbhd13qVwtIut6TJoVKmE', icon: '❍'  },
+  { label: 'Instagram',value: '@ssrsfl',                   href: 'https://www.instagram.com/ssrsfl', icon: '✿'  },
 ]
 
 export default function Contact() {
@@ -46,9 +45,9 @@ export default function Contact() {
         </p>
 
         {/* Profile link cards */}
-        <div className="contact-links fade-item" data-delay="0.2">
-          {links.map(({ label, value, href, icon }) => (
-            <a key={label} href={href} className="contact-card" target="_blank" rel="noreferrer">
+        <div className="contact-links">
+          {links.map(({ label, value, href, icon }, index) => (
+            <a key={label} href={href} className="contact-card fade-item" data-delay={String(0.08 + index * 0.07)} target="_blank" rel="noreferrer">
               <p style={{ fontSize: 11, letterSpacing: '0.1em', color: 'var(--tan)', textTransform: 'uppercase', fontWeight: 300, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <span className="wing" style={{ fontSize: 11 }}>{icon}</span> {label}
               </p>

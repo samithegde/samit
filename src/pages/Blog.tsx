@@ -37,11 +37,12 @@ export default function Blog() {
         </h1>
       </header>
 
-      <section className="blog-content fade-item" data-delay="0.2">
+      <section className="blog-content">
         {posts.map(({ title, excerpt, date }, i) => (
           <a
             key={title}
-            className="blog-row"
+            className="blog-row fade-item"
+            data-delay={String(0.08 + i * 0.08)}
             href={
               i === 0
                 ? 'https://svbfyouth.medium.com/jnana-spandana-case-study-reducing-our-carbon-footprint-samit-b4a5787badc'

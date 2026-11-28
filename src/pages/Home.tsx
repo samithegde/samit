@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { handleArrowKeyNavigation } from '../utils/arrowKeyNavigation'
 
 type LayerOffset = { x: number; y: number }
@@ -15,21 +15,55 @@ const links = [
 
 export default function Home() {
   const { pathname } = useLocation()
+  const [date, setDate] = useState(() => new Date())
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
   const [layerOffsets, setLayerOffsets] = useState<Record<string, LayerOffset>>({})
   const [draggingKey, setDraggingKey] = useState<string | null>(null)
   const [hasInteracted, setHasInteracted] = useState(false)
   const activeDrag = useRef<ActiveDrag | null>(null)
+  useEffect(() => {
+    let intervalId: number | undefined
+    const timeoutId = window.setTimeout(() => {
+      setDate(new Date())
+      intervalId = window.setInterval(() => setDate(new Date()), 60_000)
+    }, 60_000 - (Date.now() % 60_000))
+
+    return () => {
+      window.clearTimeout(timeoutId)
+      if (intervalId !== undefined) window.clearInterval(intervalId)
+    }
+  }, [])
   const activeIndex = Math.max(0, links.findIndex(({ to }) => to === pathname))
   const selectedIndex = hoveredIndex ?? focusedIndex ?? activeIndex
-  const date = new Date()
-  const formattedDate = date.toLocaleDateString('en-US', {
+  const torontoDate = date.toLocaleDateString('en-US', {
+    timeZone: 'America/Toronto',
     month: 'long',
     day: 'numeric',
     year: 'numeric',
   })
-  const dateTime = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  const formattedTime = date.toLocaleTimeString('en-US', {
+    timeZone: 'America/Toronto',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+  const torontoTimeZoneName = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Toronto',
+    timeZoneName: 'shortOffset',
+  }).formatToParts(date).find((part) => part.type === 'timeZoneName')?.value
+  if (!torontoTimeZoneName) throw new Error('Could not determine the Toronto UTC offset')
+  const torontoUtcOffset = torontoTimeZoneName.replace('GMT', 'UTC')
+  const formattedDate = `${torontoDate} in Toronto, Ontario`
+  const formattedTimeWithOffset = `${formattedTime} (${torontoUtcOffset})`
+  const accessibleDate = `${formattedDate}, ${formattedTimeWithOffset}`
+  let dateCharacterIndex = 0
+  const dateLines = [formattedDate, formattedTimeWithOffset].map((line) => line.split(' ').map((word) => ({
+    characters: Array.from(word).map((character) => ({
+      character,
+      index: dateCharacterIndex++,
+    })),
+  })))
+  const dateTime = date.toISOString()
 
   const renderLayer = (key: string, className: string) => {
     const offset = layerOffsets[key] ?? { x: 0, y: 0 }
@@ -89,7 +123,24 @@ export default function Home() {
     <main className="home-page">
       <header className="home-topline">
         <NavLink to="/" className="home-mark">Home <span aria-hidden="true">⟶</span></NavLink>
-        <time className="date-label" dateTime={dateTime}>{formattedDate}</time>
+        <time className="date-label" dateTime={dateTime} aria-label={accessibleDate}>
+          <span className="date-text" aria-hidden="true">
+            {dateLines.map((words, lineIndex) => (
+              <span className="date-line" key={lineIndex === 0 ? 'date' : formattedTimeWithOffset}>
+                {words.map(({ characters }, wordIndex) => (
+                  <Fragment key={wordIndex}>
+                    <span className="date-word">
+                      {characters.map(({ character, index }) => (
+                        <span className="date-character" key={`${character}-${index}`} style={{ animationDelay: `${index * 18}ms` }}>{character}</span>
+                      ))}
+                    </span>
+                    {wordIndex < words.length - 1 ? ' ' : null}
+                  </Fragment>
+                ))}
+              </span>
+            ))}
+          </span>
+        </time>
       </header>
 
       <section className="home-hero" aria-labelledby="hero-title">
