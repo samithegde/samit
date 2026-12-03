@@ -1,4 +1,5 @@
 import { useFadeIn } from '../hooks/useFadeIn'
+import SakuraScene from '../components/SakuraScene'
 
 interface Project {
   name: string
@@ -73,6 +74,7 @@ export default function Projects() {
 
   return (
     <main className="editorial-page projects-page">
+      <SakuraScene />
       <header className="editorial-heading">
         <div className="accent-bar fade-item" data-delay="0.06" />
         <p className="editorial-kicker fade-item" data-delay="0.06">Projects</p>

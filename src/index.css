@@ -19,6 +19,9 @@
   --hero-mid: #858585;
   --hero-front: #1c1c1c;
   --logo-color: #171717;
+  --sakura-branch: #a8878f;
+  --sakura-petal: #e9a6bd;
+  --sakura-center: #ffe2e9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -365,6 +368,77 @@ a { color: inherit; }
   margin: 0 auto;
   padding: clamp(44px, 6vw, 88px) clamp(24px, 6.8vw, 104px) clamp(64px, 8vw, 120px);
   position: relative;
+}
+.blog-page > :not(.sakura-scene),
+.projects-page > :not(.sakura-scene) { position: relative; z-index: 1; }
+.sakura-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sakura-tree {
+  position: absolute;
+  top: clamp(7rem, 16vh, 11rem);
+  width: clamp(48px, 5vw, 76px);
+  height: auto;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+.sakura-tree-left { left: 0; }
+.sakura-tree-right { right: 0; transform: scaleX(-1); }
+.sakura-branch {
+  fill: none;
+  stroke: var(--sakura-branch);
+  stroke-width: 7px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sakura-grow .85s steps(14, end) forwards;
+}
+.sakura-limb-one { animation-delay: .45s; }
+.sakura-limb-two { animation-delay: .7s; }
+.sakura-limb-three { animation-delay: .95s; }
+.sakura-limb-four { animation-delay: 1.2s; }
+.sakura-blossom {
+  fill: var(--sakura-petal);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sakura-bloom .35s steps(4, end) forwards;
+  animation-delay: 1.85s;
+}
+.sakura-blossom:nth-child(2) { animation-delay: 2s; }
+.sakura-blossom:nth-child(3) { animation-delay: 2.15s; }
+.sakura-blossom:nth-child(4) { animation-delay: 2.3s; }
+.sakura-blossom:nth-child(5) { animation-delay: 2.45s; }
+.sakura-center { fill: var(--sakura-center); }
+.sakura-petal {
+  --sakura-drift: 44px;
+  position: fixed;
+  top: -12px;
+  width: 4px;
+  height: 4px;
+  background: var(--sakura-petal);
+  box-shadow: 4px 0 var(--sakura-center), -4px 4px var(--sakura-petal), 0 4px var(--sakura-center), 4px 4px var(--sakura-petal);
+  opacity: 0;
+  animation: sakura-fall 15s linear infinite;
+}
+.sakura-petal:nth-of-type(3n) { --sakura-drift: -58px; }
+.sakura-petal:nth-of-type(3n + 1) { --sakura-drift: 72px; }
+@keyframes sakura-grow {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sakura-bloom {
+  to { opacity: .8; transform: scale(1); }
+  from { transform: scale(0); }
+}
+@keyframes sakura-fall {
+  0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  12% { opacity: .68; }
+  86% { opacity: .55; }
+  100% { opacity: 0; transform: translate3d(var(--sakura-drift), 110vh, 0) rotate(240deg); }
 }
 .accent-bar { width: 38px; height: 2px; margin-bottom: 22px; background: var(--ink); }
 .editorial-heading { margin-bottom: clamp(42px, 6vw, 82px); }
@@ -797,4 +871,21 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .blog-date { grid-row: 1; }
   .project-links { gap: 12px; }
   .site-footer-links { gap: 14px 18px; }
+}
+@media (max-width: 900px) {
+  .blog-page,
+  .projects-page { padding-inline: clamp(32px, 8vw, 56px); }
+  .sakura-tree {
+    display: block;
+    top: clamp(7rem, 20vh, 10rem);
+    width: clamp(32px, 7vw, 48px);
+  }
+}
+@media (max-width: 520px) {
+  .sakura-petal:nth-of-type(n + 6) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sakura-branch { animation: none; stroke-dashoffset: 0; }
+  .sakura-blossom { animation: none; opacity: .8; transform: none; }
+  .sakura-petal { display: none; }
 }
