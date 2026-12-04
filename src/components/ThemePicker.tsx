@@ -28,6 +28,7 @@ const trackFiles = [
   },
   {
     filename: 'Frank Ocean - Pink and White.mp3',
+    title: 'Pink + White',
     album: 'Blonde',
     coverFile: 'frank-ocean-blonde.jpg',
     albumUrl: 'https://music.apple.com/us/album/blonde/1146195596',
@@ -42,11 +43,11 @@ const trackFiles = [
   },
 ]
 
-const tracks = trackFiles.map(({ filename, album, coverFile, albumUrl, spotifyUrl }) => {
+const tracks = trackFiles.map(({ filename, title: titleOverride, album, coverFile, albumUrl, spotifyUrl }) => {
   const [artist, ...titleParts] = filename.replace(/\.mp3$/i, '').split(' - ')
   return {
     artist,
-    title: titleParts.join(' - ') || artist,
+    title: titleOverride || titleParts.join(' - ') || artist,
     src: `/mp3/${encodeURIComponent(filename)}`,
     album,
     coverSrc: `/mp3/covers/${coverFile}`,
@@ -55,7 +56,7 @@ const tracks = trackFiles.map(({ filename, album, coverFile, albumUrl, spotifyUr
   }
 })
 
-const defaultTrackIndex = Math.max(0, tracks.findIndex(track => track.artist === 'Frank Ocean' && track.title === 'Pink and White'))
+const defaultTrackIndex = Math.max(0, tracks.findIndex(track => track.artist === 'Frank Ocean' && track.title === 'Pink + White'))
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
