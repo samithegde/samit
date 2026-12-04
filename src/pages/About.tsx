@@ -372,7 +372,7 @@ export default function About() {
             <section className="stats-block" aria-labelledby="jetpunk-heading">
               <div className="stats-block-heading">
                 <div>
-                  <p className="stats-kicker">Geography, trivia &amp; more</p>
+                  <p className="stats-kicker">Geography</p>
                   <h3 id="jetpunk-heading">JetPunk</h3>
                 </div>
                 <span className="stats-username">Username: <strong>samit</strong></span>

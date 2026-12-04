@@ -17,28 +17,32 @@ const trackFiles = [
     album: 'N Y CHANGE',
     coverFile: 'yuki-monroe-ny-change.jpg',
     albumUrl: 'https://www.deezer.com/album/880490552',
+    spotifyUrl: 'https://open.spotify.com/search/YUKI%20MONROE%20d%C3%A9sol%C3%A9',
   },
   {
     filename: 'MAVI - the giver.mp3',
     album: 'shadowbox',
     coverFile: 'mavi-shadowbox.jpg',
     albumUrl: 'https://www.deezer.com/album/623188651',
+    spotifyUrl: 'https://open.spotify.com/search/MAVI%20the%20giver',
   },
   {
     filename: 'Frank Ocean - Pink and White.mp3',
     album: 'Blonde',
     coverFile: 'frank-ocean-blonde.jpg',
     albumUrl: 'https://music.apple.com/us/album/blonde/1146195596',
+    spotifyUrl: 'https://open.spotify.com/track/3xKsf9qdS1CyvXSMEid6g8',
   },
   {
     filename: 'Don Toliver - Excavator.mp3',
     album: 'OCTANE',
     coverFile: 'don-toliver-octane.jpg',
     albumUrl: 'https://music.apple.com/us/album/excavator/1873328276?i=1873328330',
+    spotifyUrl: 'https://open.spotify.com/search/Don%20Toliver%20Excavator',
   },
 ]
 
-const tracks = trackFiles.map(({ filename, album, coverFile, albumUrl }) => {
+const tracks = trackFiles.map(({ filename, album, coverFile, albumUrl, spotifyUrl }) => {
   const [artist, ...titleParts] = filename.replace(/\.mp3$/i, '').split(' - ')
   return {
     artist,
@@ -47,8 +51,11 @@ const tracks = trackFiles.map(({ filename, album, coverFile, albumUrl }) => {
     album,
     coverSrc: `/mp3/covers/${coverFile}`,
     albumUrl,
+    spotifyUrl,
   }
 })
+
+const defaultTrackIndex = Math.max(0, tracks.findIndex(track => track.artist === 'Frank Ocean' && track.title === 'Pink and White'))
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
@@ -69,7 +76,7 @@ export default function ThemePicker() {
   const [theme, setTheme] = useState<ThemeId>(getSavedTheme)
   const [isOpen, setIsOpen] = useState(false)
   const [isJukeboxOpen, setIsJukeboxOpen] = useState(false)
-  const [selectedTrackIndex, setSelectedTrackIndex] = useState(0)
+  const [selectedTrackIndex, setSelectedTrackIndex] = useState(defaultTrackIndex)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isShuffle, setIsShuffle] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
@@ -225,6 +232,19 @@ export default function ThemePicker() {
               }}
             />
             <span>{formatTime(duration)}</span>
+            <a
+              className="jukebox-spotify-link"
+              href={activeTrack.spotifyUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Find ${activeTrack.title} on Spotify`}
+              title="Find on Spotify"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" fill="#1ed760" />
+                <path d="M5.2 9c4.3-1.3 9.6-.9 13.6 1.2M6.3 12c3.5-1 7.8-.7 11 1.1M7.2 14.8c2.8-.8 6.1-.5 8.6.7" fill="none" stroke="#101010" strokeLinecap="round" strokeWidth="1.7" />
+              </svg>
+            </a>
           </div>
           <div className="jukebox-controls">
             <button
@@ -272,6 +292,11 @@ export default function ThemePicker() {
           setIsJukeboxOpen(open => !open)
         }}
       >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
         Jukebox
       </button>
       {isOpen && (

@@ -221,11 +221,14 @@ a { color: inherit; }
   gap: 9px;
   min-height: 44px;
   padding: 0 15px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 999px;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .13);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .13), inset 0 1px rgba(255, 255, 255, .18);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -233,14 +236,19 @@ a { color: inherit; }
 }
 .theme-toggle:hover,
 .jukebox-toggle:hover { transform: translateY(-2px); }
-.theme-toggle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; }
+.theme-toggle svg,
+.jukebox-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
 .jukebox-panel {
   width: min(330px, calc(100vw - 32px));
-  padding: 14px;
-  border: 1px solid var(--border);
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 26px;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, .18);
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  backdrop-filter: blur(20px) saturate(1.35);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .22);
   animation: theme-menu-in .18s ease-out both;
 }
 .jukebox-header { display: flex; align-items: center; justify-content: space-between; }
@@ -259,6 +267,7 @@ a { color: inherit; }
   aspect-ratio: 1;
   margin: 0 auto 14px;
   overflow: hidden;
+  border-radius: 14px;
   background: var(--paper-deep);
   box-shadow: 0 8px 18px rgba(0, 0, 0, .2);
 }
@@ -270,15 +279,19 @@ a { color: inherit; }
 .jukebox-track-album { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
 .jukebox-progress {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  grid-template-columns: 32px minmax(0, 1fr) 32px 22px;
   align-items: center;
   gap: 7px;
   color: var(--muted);
   font-size: 9px;
   font-variant-numeric: tabular-nums;
 }
-.jukebox-progress span:last-child { text-align: right; }
+.jukebox-progress > span:last-of-type { text-align: right; }
 .jukebox-progress input { width: 100%; height: 4px; margin: 0; accent-color: var(--tan); }
+.jukebox-spotify-link { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; transition: transform .2s ease; }
+.jukebox-spotify-link:hover { transform: scale(1.12); }
+.jukebox-spotify-link:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
+.jukebox-spotify-link svg { display: block; width: 19px; height: 19px; }
 .jukebox-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 12px 0 4px; }
 .jukebox-control {
   display: inline-flex;
@@ -309,9 +322,13 @@ a { color: inherit; }
   width: min(280px, calc(100vw - 32px));
   padding: 10px;
   border: 1px solid var(--border);
+  border-radius: 20px;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, .18);
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  backdrop-filter: blur(20px) saturate(1.35);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .22);
   animation: theme-menu-in .18s ease-out both;
 }
 @keyframes theme-menu-in {
@@ -339,6 +356,8 @@ a { color: inherit; }
   font: inherit;
   font-size: 12px;
   text-align: left;
+  border-radius: 12px;
+  transition: background-color .2s ease;
 }
 .theme-option:hover,
 .theme-option.is-selected { background: var(--paper-deep); }
