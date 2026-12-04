@@ -8,6 +8,8 @@ interface Project {
   github?: string
   devpost?: string
   live?: string
+  itch?: string
+  submission?: string
   icon: string
 }
 
@@ -27,6 +29,29 @@ const projects: Project[] = [
     live: 'https://hack404.dev/',
     github: 'https://github.com/PowerUnitYouthOrganization/hack404-2025',
     icon: 'ò',
+  },
+  {
+    name: 'Undertale: Last Chance',
+    description: 'A fan-made Undertale prequel featuring bullet-hell boss battles and choices that shape the ending.',
+    tags: ['Unity', 'C#', 'Game'],
+    itch: 'https://ssrrules.itch.io/ulc',
+    icon: '\u2726',
+  },
+  {
+    name: 'Cibo',
+    description: 'A food discovery app for finding restaurants, tracking dishes, and exploring new cuisines.',
+    tags: ['React Native', 'Expo', 'AI'],
+    github: 'https://github.com/RandomPerson5571/HackTheSkies',
+    devpost: 'https://devpost.com/software/cibo-otdzbr',
+    icon: '\u2726',
+  },
+  {
+    name: 'Signify',
+    description: 'A sign language translation project that turns hand gestures into text and speech.',
+    tags: ['Accessibility', 'Computer Vision', 'AI'],
+    github: 'https://github.com/samithegde/signify',
+    submission: 'https://hack-hub-base44.base44.app/SubmissionDetail?id=6a8a17fa1145c17b5dda5c10',
+    icon: '\u2726',
   },
   {
     name: 'Memordle',
@@ -83,7 +108,7 @@ export default function Projects() {
         </h1>
       </header>
       <div className="project-list">
-        {projects.map(({ name, description, tags, github, devpost, live, icon }, index) => (
+        {projects.map(({ name, description, tags, github, devpost, live, itch, submission, icon }, index) => (
           <article key={name} className="project-row fade-item" data-delay={String(Math.min(0.08 + index * 0.08, 0.32))}>
             <div className="project-heading">
               <h2>
@@ -96,6 +121,8 @@ export default function Projects() {
               <div className="project-links">
                 {github  && <a href={github}  className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">GitHub</a>}
                 {devpost && <a href={devpost} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Devpost</a>}
+                {submission && <a href={submission} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Submission</a>}
+                {itch    && <a href={itch}    className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Play on itch.io</a>}
                 {live    && <a href={live}    className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Live</a>}
               </div>
               <div className="project-tags">
