@@ -111,7 +111,11 @@ export default function Projects() {
       </header>
       <div className="project-list">
         {projects.map(({ name, description, tags, github, devpost, live, itch, soundtrack, submission, icon }, index) => (
-          <article key={name} className="project-row fade-item" data-delay={String(Math.min(0.08 + index * 0.08, 0.32))}>
+          <article
+            key={name}
+            className={`project-row project-row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} fade-item`}
+            data-delay={String(Math.min(0.08 + index * 0.08, 0.32))}
+          >
             <div className="project-heading">
               <h2>
                 <span className="wing project-icon" aria-hidden="true">{icon}</span>
