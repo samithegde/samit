@@ -292,6 +292,19 @@ a { color: inherit; }
 .jukebox-spotify-link:hover { transform: scale(1.12); }
 .jukebox-spotify-link:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
 .jukebox-spotify-link svg { display: block; width: 19px; height: 19px; }
+.jukebox-volume {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 4px 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.jukebox-volume svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.jukebox-volume input { width: 100%; height: 4px; margin: 0; accent-color: var(--tan); }
+.jukebox-volume span { text-align: right; }
 .jukebox-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 12px 0 4px; }
 .jukebox-control {
   display: inline-flex;

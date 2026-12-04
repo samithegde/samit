@@ -82,10 +82,15 @@ export default function ThemePicker() {
   const [isShuffle, setIsShuffle] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(1)
   const [playbackError, setPlaybackError] = useState('')
   const pickerRef = useRef<HTMLDivElement>(null)
   const audioRef = useRef<HTMLAudioElement>(null)
   const activeTrack = tracks[selectedTrackIndex]
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume
+  }, [volume])
 
   const playTrack = (index: number, shouldPlay: boolean) => {
     const audio = audioRef.current
@@ -246,6 +251,25 @@ export default function ThemePicker() {
                 <path d="M5.2 9c4.3-1.3 9.6-.9 13.6 1.2M6.3 12c3.5-1 7.8-.7 11 1.1M7.2 14.8c2.8-.8 6.1-.5 8.6.7" fill="none" stroke="#101010" strokeLinecap="round" strokeWidth="1.7" />
               </svg>
             </a>
+          </div>
+          <div className="jukebox-volume">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              {volume === 0 ? (
+                <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6" />
+              ) : (
+                <path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7m2.5-9.5a8.5 8.5 0 0 1 0 12" />
+              )}
+            </svg>
+            <input
+              type="range"
+              aria-label="Volume"
+              min="0"
+              max="1"
+              step="0.01"
+              value={volume}
+              onChange={event => setVolume(Number(event.currentTarget.value))}
+            />
+            <span>{Math.round(volume * 100)}%</span>
           </div>
           <div className="jukebox-controls">
             <button
