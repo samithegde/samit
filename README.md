@@ -1,5 +1,5 @@
-# this is my portfolio website
-made with react, typeScript, vite and tailwind
-and lots of wingdings
+# under construction atm
+portfolio website
+stack: react, typescript, vite
 
 hosted on samit.app
