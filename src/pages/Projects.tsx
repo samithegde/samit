@@ -9,6 +9,7 @@ interface Project {
   devpost?: string
   live?: string
   itch?: string
+  soundtrack?: string
   submission?: string
   icon: string
 }
@@ -35,6 +36,7 @@ const projects: Project[] = [
     description: 'A fan-made Undertale prequel featuring bullet-hell boss battles and choices that shape the ending.',
     tags: ['Unity', 'C#', 'Game'],
     itch: 'https://ssrrules.itch.io/ulc',
+    soundtrack: 'https://untitled.stream/library/project/KXX8qWpLuVD2q2xPbJiHc',
     icon: '\u2726',
   },
   {
@@ -108,7 +110,7 @@ export default function Projects() {
         </h1>
       </header>
       <div className="project-list">
-        {projects.map(({ name, description, tags, github, devpost, live, itch, submission, icon }, index) => (
+        {projects.map(({ name, description, tags, github, devpost, live, itch, soundtrack, submission, icon }, index) => (
           <article key={name} className="project-row fade-item" data-delay={String(Math.min(0.08 + index * 0.08, 0.32))}>
             <div className="project-heading">
               <h2>
@@ -123,6 +125,7 @@ export default function Projects() {
                 {devpost && <a href={devpost} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Devpost</a>}
                 {submission && <a href={submission} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Submission</a>}
                 {itch    && <a href={itch}    className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Play on itch.io</a>}
+                {soundtrack && <a href={soundtrack} className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Soundtrack</a>}
                 {live    && <a href={live}    className="ext-link" style={{ fontSize: 12 }} target="_blank" rel="noreferrer">Live</a>}
               </div>
               <div className="project-tags">

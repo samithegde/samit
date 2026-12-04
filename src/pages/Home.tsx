@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { handleArrowKeyNavigation } from '../utils/arrowKeyNavigation'
+import SakuraScene from '../components/SakuraScene'
 
 type LayerOffset = { x: number; y: number }
 type ActiveDrag = { key: string; pointerId: number; startX: number; startY: number; offset: LayerOffset }
@@ -121,6 +122,7 @@ export default function Home() {
 
   return (
     <main className="home-page">
+      <SakuraScene />
       <header className="home-topline">
         <NavLink to="/" className="home-mark">Home <span aria-hidden="true">⟶</span></NavLink>
         <time className="date-label" dateTime={dateTime} aria-label={accessibleDate}>

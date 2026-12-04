@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
+import SakuraScene from '../components/SakuraScene'
 
 const awards = [
   {
@@ -17,15 +19,21 @@ const awards = [
 ]
 
 
-const experience = [
+const experience: {
+  company: string
+  location: string
+  period: string
+  roles: { title: string; period: string; location?: string; details?: string[] }[]
+}[] = [
   {
-    company: 'STL Robotics',
-    location: 'Richmond Hill, Ontario, Canada · On-site',
-    period: 'Jun 2024 – Present',
+    company: 'VEX Robotics',
+    location: '',
+    period: 'Seasonal \u00b7 2 yrs 7 mos',
     roles: [
       {
         title: 'Software Programmer',
-        period: 'Jun 2024 – Present',
+        location: 'Richmond Hill, Ontario, Canada',
+        period: 'Jun 2024 - Present \u00b7 2 yrs 7 mos',
         details: [
           'Built robotics competition software and tooling for team operations.',
           'Supported the Launch Signature Event with control systems and demos.',
@@ -33,7 +41,7 @@ const experience = [
       },
       {
         title: 'Drive Team',
-        period: 'Jun 2024 – Mar 2026',
+        period: 'Jun 2024 - Mar 2026 \u00b7 1 yr 10 mos',
         details: [
           'Operated the robot during matches while directing strategy and timing.',
           'Collaborated closely with designers and drivers for competition performance.',
@@ -41,15 +49,16 @@ const experience = [
       },
       {
         title: 'Computer Aided Design Engineer',
-        period: 'Dec 2025 – Present',
+        location: 'Hybrid',
+        period: 'Dec 2025 - Present \u00b7 1 yr 1 mo',
         details: [
           'Work with Autodesk Fusion 360 for mechanism design and project engineering.',
           'Coordinate engineering tasks across robot systems and event preparations.',
         ],
       },
       {
-        title: 'Social Media Manager (82855T Talos)',
-        period: 'Aug 2025 – Present',
+        title: 'Social Media Manager - 82855T',
+        period: 'Aug 2025 - Present \u00b7 1 yr 5 mos',
         details: [
           'Lead content creation and promotion for team outreach and events.',
           'Manage platforms to grow community engagement and program awareness.',
@@ -58,24 +67,32 @@ const experience = [
     ],
   },
   {
-    company: 'St. Theresa of Lisieux CHS Computer Science Club',
-    location: 'Richmond Hill, Ontario, Canada · On-site',
-    period: 'May 2026 – Present',
+    company: 'Algorithm Alchemists',
+    location: '',
+    period: '7 mos',
     roles: [
       {
-        title: 'President',
-        period: 'May 2026 – Present',
-        details: [
-          'Lead club activities, student mentorship, and technical workshops.',
-          'Guide projects in HTML, JavaScript, CSS, and Godot game development.',
-        ],
+        title: 'Marketing',
+        period: 'Jun 2026 - Present \u00b7 7 mos',
       },
       {
+        title: 'Web Development Lead Teacher',
+        period: 'Jul 2026 - Present \u00b7 6 mos',
+        location: 'Remote',
+      },
+    ],
+  },
+  {
+    company: 'St. Theresa of Lisieux CHS Computer Science Club',
+    location: 'Richmond Hill, Ontario, Canada · On-site',
+    period: 'Seasonal',
+    roles: [
+      {
         title: 'Executive',
-        period: 'Oct 2025 – Jun 2026',
+        period: 'Oct 2025 - Jun 2026',
         details: [
+          'Mentored students in HTML, JavaScript, CSS, and engines like Godot.',
           'Supported student-led projects using Hack Club resources and tools.',
-          'Managed club operations, communications, and event coordination.',
         ],
       },
     ],
@@ -158,11 +175,77 @@ const skills = [
   'Critical Thinking', 'Autodesk Fusion 360'
 ]
 
+const wcaEvents = [
+  {
+    event: '3×3×3 Cube',
+    single: '25.92',
+    singleRanks: { NR: '5,893', CR: '43,478', WR: '160,179' },
+    average: '31.48',
+    averageRanks: { NR: '5,893', CR: '43,559', WR: '160,289' },
+  },
+  {
+    event: '2×2×2 Cube',
+    single: '7.22',
+    singleRanks: { NR: '4,603', CR: '34,216', WR: '119,193' },
+    average: '9.68',
+    averageRanks: { NR: '4,345', CR: '32,269', WR: '112,854' },
+  },
+  {
+    event: '4×4×4 Cube',
+    single: '2:01.93',
+    singleRanks: { NR: '2,554', CR: '20,765', WR: '71,048' },
+    average: '—',
+    averageRanks: null,
+  },
+  {
+    event: 'Pyraminx',
+    single: '14.29',
+    singleRanks: { NR: '4,045', CR: '30,830', WR: '104,832' },
+    average: '20.16',
+    averageRanks: { NR: '4,040', CR: '30,613', WR: '103,795' },
+  },
+]
+
+const mathDistinctions = [
+  { contest: 'Canadian Computing Competition (Senior)', years: '2026' },
+  { contest: 'Fermat Mathematics Contest', years: '2026' },
+  { contest: 'Canadian Senior Mathematics Contest', years: '2025' },
+  { contest: 'Cayley Mathematics Contest', years: '2025' },
+  { contest: 'Pascal Mathematics Contest', years: '2024' },
+  { contest: 'Canadian Junior Mathematics Contest', years: '2023, 2024' },
+]
+
+const roboticsResults = [
+  {
+    season: 'Override',
+    event: 'Caution Tape VEX V5 Halloween Qualifier',
+    result: '#17 event rank',
+    detail: '4–2–0 match record',
+    href: 'https://robotstatistics.com/event/64234',
+  },
+  {
+    season: 'Push Back',
+    event: 'Ontario HS Provincial Championships',
+    result: '#20 in Robot Skills',
+    detail: '135 points · 77 autonomous + 58 driver',
+    href: 'https://robotstatistics.com/event/skills/62874',
+  },
+  {
+    season: 'Push Back',
+    event: 'Caution Tape Lunar New Year Qualifier',
+    result: '#8 event rank',
+    detail: '4–2–0 match record',
+    href: 'https://robotstatistics.com/event/63276',
+  },
+]
+
 export default function About() {
   useFadeIn()
+  const [statsOpen, setStatsOpen] = useState(false)
 
   return (
     <main className="editorial-page about-page">
+      <SakuraScene />
       <header className="editorial-heading">
         <div className="accent-bar fade-item" data-delay="0.06" />
         <p className="editorial-kicker fade-item" data-delay="0.06">
@@ -175,7 +258,138 @@ export default function About() {
         <h2 className="editorial-subtitle fade-item" data-delay="0.13">
           Student at St. Theresa of Lisieux Catholic High School
         </h2>
+        <div className="stats-sign-wrap">
+          <button
+            className="stats-sign"
+            type="button"
+            aria-expanded={statsOpen}
+            aria-controls="about-stats"
+            onClick={() => setStatsOpen(open => !open)}
+          >
+            <span className="stats-sign-eyebrow">Stats overview</span>
+            <span className="stats-sign-label">{statsOpen ? 'Close Dropdown' : 'Open Dropdown'}</span>
+            <span className="stats-sign-arrow" aria-hidden="true">{statsOpen ? '↑' : '↓'}</span>
+          </button>
+        </div>
       </header>
+      <section
+        className={`stats-pullout${statsOpen ? ' is-open' : ''}`}
+        id="about-stats"
+        aria-labelledby="stats-title"
+        aria-hidden={!statsOpen}
+      >
+        <div className="stats-pullout-inner">
+          <div className="stats-page">
+            <div className="stats-page-heading">
+              <div>
+                <p className="stats-kicker">The numbers behind the hobbies</p>
+                <h2 id="stats-title">Competition &amp; profile stats</h2>
+              </div>
+              <span className="stats-page-mark" aria-hidden="true">✦</span>
+            </div>
+
+            <section className="stats-block" aria-labelledby="math-heading">
+              <div className="stats-block-heading">
+                <div>
+                  <p className="stats-kicker">University of Waterloo · CEMC</p>
+                  <h3 id="math-heading">Math &amp; computing distinctions</h3>
+                </div>
+              </div>
+              <ul className="distinction-list">
+                {mathDistinctions.map(({ contest, years }) => (
+                  <li key={contest}>
+                    <span><strong>{contest}</strong><span className="distinction-award">Distinction</span></span>
+                    <span className="distinction-years">{years}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="stats-block" aria-labelledby="robotics-heading">
+              <div className="stats-block-heading">
+                <div>
+                  <p className="stats-kicker">Team 82855T · VEX Robotics</p>
+                  <h3 id="robotics-heading">Robotics results</h3>
+                </div>
+                <a href="https://robotstatistics.com/teams/82855T" target="_blank" rel="noreferrer" tabIndex={statsOpen ? 0 : -1}>
+                  82855T STL Talos ↗
+                </a>
+              </div>
+              <ul className="robotics-results">
+                {roboticsResults.map(({ season, event, result, detail, href }) => (
+                  <li key={`${season}-${event}`}>
+                    <div className="robotics-result-event">
+                      <span className="robotics-season">{season}</span>
+                      <strong>{event}</strong>
+                      <span>{detail}</span>
+                    </div>
+                    <a href={href} target="_blank" rel="noreferrer" tabIndex={statsOpen ? 0 : -1}>{result} ↗</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="stats-block" aria-labelledby="wca-heading">
+              <div className="stats-block-heading">
+                <div>
+                  <p className="stats-kicker">Speedcubing</p>
+                  <h3 id="wca-heading">WCA rankings</h3>
+                </div>
+                <a href="https://www.worldcubeassociation.org/persons/2024HEGD01" target="_blank" rel="noreferrer" tabIndex={statsOpen ? 0 : -1}>
+                  WCA ID 2024HEGD01 ↗
+                </a>
+              </div>
+              <div className="stats-table-scroll">
+                <table className="wca-stats-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Event</th>
+                      <th scope="col">Single</th>
+                      <th scope="col">Single rank<br /><span>NR · CR · WR</span></th>
+                      <th scope="col">Average</th>
+                      <th scope="col">Average rank<br /><span>NR · CR · WR</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {wcaEvents.map(({ event, single, singleRanks, average, averageRanks }) => (
+                      <tr key={event}>
+                        <th scope="row">{event}</th>
+                        <td>{single}</td>
+                        <td>{singleRanks.NR} · {singleRanks.CR} · {singleRanks.WR}</td>
+                        <td>{average}</td>
+                        <td>{averageRanks
+                          ? `${averageRanks.NR} · ${averageRanks.CR} · ${averageRanks.WR}`
+                          : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="stats-table-note">Rank order: national (NR), continental (CR), world (WR). Results shown from your WCA profile.</p>
+            </section>
+
+            <section className="stats-block" aria-labelledby="jetpunk-heading">
+              <div className="stats-block-heading">
+                <div>
+                  <p className="stats-kicker">Geography, trivia &amp; more</p>
+                  <h3 id="jetpunk-heading">JetPunk</h3>
+                </div>
+                <span className="stats-username">Username: <strong>samit</strong></span>
+              </div>
+              <div className="jetpunk-stats">
+                <div className="jetpunk-rank-stat">
+                  <strong>#19,737</strong>
+                  <span>Quizmaker rank</span>
+                  <sub>878 takes</sub>
+                </div>
+                <div><strong>66</strong><span>Level</span></div>
+                <div><strong>99.23</strong><span>Percentile</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
       <section className="about-overview fade-item" data-delay="0.2">
         <div>
           <p style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.85, color: 'var(--muted)', marginBottom: '1.2rem' }}>
@@ -235,17 +449,18 @@ export default function About() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '1rem', alignItems: 'start' }}>
                 <div>
                   <p className="exp-company">{company}</p>
-                  <p className="exp-location">{location}</p>
+                  {location && <p className="exp-location">{location}</p>}
                 </div>
                 <p className="exp-period">{period}</p>
               </div>
               <div style={{ marginTop: '1.1rem', display: 'grid', gap: '1rem' }}>
-                {roles.map(({ title, period: rolePeriod, details }) => (
+                {roles.map(({ title, period: rolePeriod, location: roleLocation, details }) => (
                   <div key={title}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '1rem', alignItems: 'baseline' }}>
                       <p className="exp-role">{title}</p>
                       <p className="exp-period">{rolePeriod}</p>
                     </div>
+                    {roleLocation && <p className="exp-location">{roleLocation}</p>}
                     {details?.length ? (
                       <ul className="exp-details" style={{ marginLeft: '0.8rem' }}>
                         {details.map((detail, index) => (
