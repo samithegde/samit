@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
 import SakuraScene from '../components/SakuraScene'
@@ -169,6 +170,14 @@ const certifications = [
   { name: 'Bronze Cross', issuer: 'Lifesaving Society Ontario', date: 'Jun 2023' },
 ]
 
+const photoWall = [
+  { src: '/photowall/Hack404%20Web.jpg', alt: 'Samit with the Hack404 team', label: 'IMG_02.jpg' },
+  { src: '/photowall/img%203.jpg', alt: 'Samit at an event with other attendees', label: 'IMG_03.jpg' },
+  { src: '/photowall/jamhacks.png', alt: 'Samit holding an award at JAMHacks', label: 'IMG_04.jpg' },
+  { src: '/photowall/service%20award.jpg', alt: 'Samit receiving the Ontario Volunteer Service Award', label: 'IMG_05.jpg' },
+  { src: '/photowall/missing.jpg', alt: 'Samit working on a robotics competition robot', label: 'IMG_01.jpg' },
+] as const
+
 const skills = [
   'Computer Programming', 'Web Development', 'Visual Web Developer', 'Robotics', 'Team Leadership',
   'Strategic Planning', 'Software Project Management', 'Problem Solving', 'Public Speaking',
@@ -242,6 +251,20 @@ const roboticsResults = [
 export default function About() {
   useFadeIn()
   const [statsOpen, setStatsOpen] = useState(false)
+  const [previewPhoto, setPreviewPhoto] = useState<(typeof photoWall)[number] | null>(null)
+  const [previewRotation, setPreviewRotation] = useState({ x: 0, y: 0 })
+  const dragPosition = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    if (!previewPhoto) return
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPreviewPhoto(null)
+    }
+
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [previewPhoto])
 
   return (
     <main className="editorial-page about-page">
@@ -282,7 +305,6 @@ export default function About() {
           <div className="stats-page">
             <div className="stats-page-heading">
               <div>
-                <p className="stats-kicker">The numbers behind the hobbies</p>
                 <h2 id="stats-title">Competition &amp; profile stats</h2>
               </div>
               <span className="stats-page-mark" aria-hidden="true">✦</span>
@@ -421,6 +443,30 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section className="photo-wall fade-item" data-delay="0.22" aria-label="Photo wall">
+        <div className="photo-wall-layout">
+          {photoWall.map(({ src, alt, label }, index) => (
+            <figure className={`photo-wall-item photo-wall-item-${index + 1}`} key={src}>
+              <button
+                type="button"
+                className="photo-wall-preview-trigger"
+                aria-label={`Preview ${alt}`}
+                onClick={() => {
+                  setPreviewRotation({ x: 0, y: 0 })
+                  setPreviewPhoto(photoWall[index])
+                }}
+              >
+                <img src={src} alt="" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
+          <span className="photo-wall-note photo-wall-note-robotics" aria-hidden="true">STL Robotics</span>
+          <span className="photo-wall-note photo-wall-note-hack404" aria-hidden="true">Hack404</span>
+          <span className="photo-wall-note photo-wall-note-jamhacks" aria-hidden="true">JAMHacks 70</span>
+          <span className="photo-wall-note photo-wall-note-ovsa" aria-hidden="true">OVSA</span>
+        </div>
+      </section>
       <section className="editorial-section fade-item" data-delay="0.24">
         <p className="section-heading gold" style={{ marginBottom: '1rem' }}>Awards</p>
         <div style={{ display: 'grid', gap: '1rem' }}>
@@ -533,6 +579,86 @@ export default function About() {
           </div>
         ))}
       </section>
+      {previewPhoto && createPortal(
+        <div
+          className="photo-preview-backdrop"
+          role="presentation"
+          onClick={event => {
+            if (event.target === event.currentTarget) setPreviewPhoto(null)
+          }}
+        >
+          <div
+            className="photo-preview-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Preview ${previewPhoto.alt}`}
+            onKeyDown={event => {
+              if (event.key !== 'Tab') return
+              const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
+              const firstButton = buttons[0]
+              const lastButton = buttons[buttons.length - 1]
+              if (event.shiftKey && document.activeElement === firstButton) {
+                event.preventDefault()
+                lastButton?.focus()
+              } else if (!event.shiftKey && document.activeElement === lastButton) {
+                event.preventDefault()
+                firstButton?.focus()
+              }
+            }}
+          >
+            <button type="button" className="photo-preview-close" aria-label="Close preview" autoFocus onClick={() => setPreviewPhoto(null)}>
+              ×
+            </button>
+            <figure
+              className="photo-preview-figure"
+              onPointerDown={event => {
+                event.currentTarget.setPointerCapture(event.pointerId)
+                dragPosition.current = { x: event.clientX, y: event.clientY }
+              }}
+              onPointerMove={event => {
+                if (dragPosition.current) {
+                  const deltaX = event.clientX - dragPosition.current.x
+                  const deltaY = event.clientY - dragPosition.current.y
+                  dragPosition.current = { x: event.clientX, y: event.clientY }
+                  setPreviewRotation(rotation => ({
+                    x: Math.max(-80, Math.min(80, rotation.x - deltaY * 0.6)),
+                    y: rotation.y + deltaX * 0.6,
+                  }))
+                  return
+                }
+
+                const bounds = event.currentTarget.getBoundingClientRect()
+                const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
+                const vertical = (event.clientY - bounds.top) / bounds.height - 0.5
+                setPreviewRotation({ x: -vertical * 24, y: horizontal * 24 })
+              }}
+              onPointerUp={() => {
+                dragPosition.current = null
+              }}
+              onPointerCancel={() => {
+                dragPosition.current = null
+                setPreviewRotation({ x: 0, y: 0 })
+              }}
+              onPointerLeave={() => {
+                if (!dragPosition.current) setPreviewRotation({ x: 0, y: 0 })
+              }}
+            >
+              <div
+                className="photo-preview-card"
+                style={{
+                  transform: `perspective(1000px) rotateX(${previewRotation.x}deg) rotateY(${previewRotation.y}deg)`,
+                }}
+              >
+                <img src={previewPhoto.src} alt={previewPhoto.alt} draggable={false} />
+                <div className="photo-preview-card-back" aria-hidden="true" />
+              </div>
+              <figcaption>{previewPhoto.label}</figcaption>
+            </figure>
+            <p className="photo-preview-hint">Move over or drag the photo to rotate it in 3D.</p>
+          </div>
+        </div>,
+        document.body,
+      )}
     </main>
   )
 }

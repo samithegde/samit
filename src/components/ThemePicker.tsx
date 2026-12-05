@@ -5,13 +5,36 @@ const themes = [
   { id: 'dark', label: 'Inversion', colors: ['#151a1c', '#53d8df'] },
   { id: 'pink', label: 'Pink + White', colors: ['#fff9fc', '#e88bb1'] },
   { id: 'sakura-evening', label: 'Vice City', colors: ['#241b24', '#efacc4'] },
-  { id: 'sage-garden', label: 'Herbal', colors: ['#f5f4ec', '#81976e'] },
+  { id: 'sage-garden', label: 'Matcha', colors: ['#f5f4ec', '#81976e'] },
+  { id: 'NYChange', label: 'N Y Change', colors: ['#000000', '#ec0f0f'] },
+  { id: 'masala', label: 'Masala', colors: ['#c07229', '#251200'] },
 ] as const
 
 type ThemeId = (typeof themes)[number]['id']
 const storageKey = 'samit-portfolio-theme'
 
 const trackFiles = [
+  {
+    filename: 'Daniel Caesar - Who Knows.mp3',
+    album: 'Son of Spergy',
+    coverFile: 'daniel-caesar-son-of-spergy.jpg',
+    albumUrl: 'https://open.spotify.com/search/Daniel%20Caesar%20Who%20Knows',
+    spotifyUrl: 'https://open.spotify.com/search/Daniel%20Caesar%20Who%20Knows',
+  },
+  {
+    filename: 'Justice - Flower In A Hurricane.mp3',
+    album: 'Flower in a Hurricane',
+    coverFile: 'justice-flower-in-a-hurricane.jpg',
+    albumUrl: 'https://open.spotify.com/search/Justice%20Flower%20In%20A%20Hurricane',
+    spotifyUrl: 'https://open.spotify.com/search/Justice%20Flower%20In%20A%20Hurricane',
+  },
+  {
+    filename: 'underscores - Music.mp3',
+    album: 'U',
+    coverFile: 'underscores-u.jpg',
+    albumUrl: 'https://open.spotify.com/search/underscores%20Music',
+    spotifyUrl: 'https://open.spotify.com/search/underscores%20Music',
+  },
   {
     filename: 'YUKI MONROE - désolé.mp3',
     album: 'N Y CHANGE',
@@ -50,7 +73,7 @@ const tracks = trackFiles.map(({ filename, title: titleOverride, album, coverFil
     title: titleOverride || titleParts.join(' - ') || artist,
     src: `/mp3/${encodeURIComponent(filename)}`,
     album,
-    coverSrc: `/mp3/covers/${coverFile}`,
+    coverSrc: coverFile ? `/mp3/covers/${coverFile}` : '/logo.png',
     albumUrl,
     spotifyUrl,
   }
