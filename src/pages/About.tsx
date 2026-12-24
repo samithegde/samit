@@ -101,8 +101,16 @@ const experience: {
   {
     company: 'Hack404',
     location: 'Ontario, Canada · Hybrid',
-    period: 'Mar 2025 – Aug 2025',
+    period: 'Mar 2025 – Present · Seasonal',
     roles: [
+      {
+        title: 'Co-Director',
+        location: 'Ontario, Canada · Hybrid',
+        period: 'Jul 2026 - Seasonal',
+        details: [
+          'Co-direct Hack404 and help lead its seasonal hackathon program.',
+        ],
+      },
       {
         title: 'Web Developer',
         period: 'Mar 2025 – Aug 2025',
@@ -229,8 +237,15 @@ const roboticsResults = [
     season: 'Override',
     event: 'Caution Tape VEX V5 Halloween Qualifier',
     result: '#17 event rank',
-    detail: '4–2–0 match record',
+    detail: '4–2–0 match record · WP / AP / SP: 8 / 42 / 318',
     href: 'https://robotstatistics.com/event/64234',
+  },
+  {
+    season: 'Override',
+    event: 'Toronto VEX V5RC Override: December',
+    result: '#8 event rank',
+    detail: 'WP / AP / SP: 10 / 42 / 268',
+    href: 'https://robotstatistics.com/teams/82855T',
   },
   {
     season: 'Push Back',
