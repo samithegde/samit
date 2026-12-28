@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import WingDivider from '../components/WingDivider'
@@ -268,7 +268,12 @@ export default function About() {
   const [statsOpen, setStatsOpen] = useState(false)
   const [previewPhoto, setPreviewPhoto] = useState<(typeof photoWall)[number] | null>(null)
   const [previewRotation, setPreviewRotation] = useState({ x: 0, y: 0 })
-  const dragPosition = useRef<{ x: number; y: number } | null>(null)
+  const [isPreviewDragging, setIsPreviewDragging] = useState(false)
+  const dragPosition = useRef<{ x: number; y: number; pointerId: number } | null>(null)
+  const [wallRotations, setWallRotations] = useState<Record<number, { x: number; y: number }>>({})
+  const [draggingWallIndex, setDraggingWallIndex] = useState<number | null>(null)
+  const wallDrag = useRef<{ index: number; pointerId: number; x: number; y: number; moved: boolean } | null>(null)
+  const suppressedWallClick = useRef<number | null>(null)
 
   useEffect(() => {
     if (!previewPhoto) return
@@ -461,17 +466,77 @@ export default function About() {
       <section className="photo-wall fade-item" data-delay="0.22" aria-label="Photo wall">
         <div className="photo-wall-layout">
           {photoWall.map(({ src, alt, label }, index) => (
-            <figure className={`photo-wall-item photo-wall-item-${index + 1}`} key={src}>
+            <figure
+              className={`photo-wall-item photo-wall-item-${index + 1}${draggingWallIndex === index ? ' is-dragging' : ''}`}
+              key={src}
+              style={{
+                '--wall-tilt-x': `${wallRotations[index]?.x ?? 0}deg`,
+                '--wall-tilt-y': `${wallRotations[index]?.y ?? 0}deg`,
+              } as CSSProperties}
+            >
               <button
                 type="button"
                 className="photo-wall-preview-trigger"
+                data-cursor="drag"
                 aria-label={`Preview ${alt}`}
+                onPointerDown={event => {
+                  if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return
+                  suppressedWallClick.current = null
+                  event.currentTarget.setPointerCapture(event.pointerId)
+                  wallDrag.current = {
+                    index,
+                    pointerId: event.pointerId,
+                    x: event.clientX,
+                    y: event.clientY,
+                    moved: false,
+                  }
+                  setDraggingWallIndex(index)
+                }}
+                onPointerMove={event => {
+                  const drag = wallDrag.current
+                  if (!drag || drag.index !== index || drag.pointerId !== event.pointerId) return
+                  const deltaX = event.clientX - drag.x
+                  const deltaY = event.clientY - drag.y
+                  if (!drag.moved && Math.hypot(deltaX, deltaY) > 3) {
+                    drag.moved = true
+                  }
+                  if (!drag.moved) return
+                  drag.x = event.clientX
+                  drag.y = event.clientY
+                  setWallRotations(current => {
+                    const rotation = current[index] ?? { x: 0, y: 0 }
+                    return {
+                      ...current,
+                      [index]: {
+                        x: Math.max(-42, Math.min(42, rotation.x - deltaY * 0.55)),
+                        y: rotation.y + deltaX * 0.55,
+                      },
+                    }
+                  })
+                }}
+                onPointerUp={event => {
+                  const drag = wallDrag.current
+                  if (!drag || drag.index !== index || drag.pointerId !== event.pointerId) return
+                  if (drag.moved) suppressedWallClick.current = index
+                  wallDrag.current = null
+                  setDraggingWallIndex(null)
+                }}
+                onPointerCancel={event => {
+                  if (wallDrag.current?.pointerId !== event.pointerId) return
+                  wallDrag.current = null
+                  suppressedWallClick.current = null
+                  setDraggingWallIndex(null)
+                }}
                 onClick={() => {
-                  setPreviewRotation({ x: 0, y: 0 })
+                  if (suppressedWallClick.current === index) {
+                    suppressedWallClick.current = null
+                    return
+                  }
+                  setPreviewRotation(wallRotations[index] ?? { x: 0, y: 0 })
                   setPreviewPhoto(photoWall[index])
                 }}
               >
-                <img src={src} alt="" loading="lazy" decoding="async" />
+                <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
               </button>
               <figcaption>{label}</figcaption>
             </figure>
@@ -481,6 +546,7 @@ export default function About() {
           <span className="photo-wall-note photo-wall-note-jamhacks" aria-hidden="true">JAMHacks 70</span>
           <span className="photo-wall-note photo-wall-note-ovsa" aria-hidden="true">OVSA</span>
         </div>
+        <p className="photo-wall-hint">Drag a print to spin it · click to open</p>
       </section>
       <section className="editorial-section fade-item" data-delay="0.24">
         <p className="section-heading gold" style={{ marginBottom: '1rem' }}>Awards</p>
@@ -625,33 +691,54 @@ export default function About() {
               ×
             </button>
             <figure
-              className="photo-preview-figure"
+              className={`photo-preview-figure${isPreviewDragging ? ' is-dragging' : ''}`}
               onPointerDown={event => {
+                if (!event.isPrimary) return
+                if (event.pointerType === 'mouse' && event.button !== 0) return
+                event.preventDefault()
                 event.currentTarget.setPointerCapture(event.pointerId)
-                dragPosition.current = { x: event.clientX, y: event.clientY }
+                dragPosition.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
+                setIsPreviewDragging(true)
               }}
               onPointerMove={event => {
-                if (dragPosition.current) {
-                  const deltaX = event.clientX - dragPosition.current.x
-                  const deltaY = event.clientY - dragPosition.current.y
-                  dragPosition.current = { x: event.clientX, y: event.clientY }
+                const drag = dragPosition.current
+                if (drag?.pointerId === event.pointerId) {
+                  const deltaX = event.clientX - drag.x
+                  const deltaY = event.clientY - drag.y
+                  dragPosition.current = { ...drag, x: event.clientX, y: event.clientY }
                   setPreviewRotation(rotation => ({
-                    x: Math.max(-80, Math.min(80, rotation.x - deltaY * 0.6)),
-                    y: rotation.y + deltaX * 0.6,
+                    x: Math.max(-42, Math.min(42, rotation.x - deltaY * 0.55)),
+                    y: rotation.y + deltaX * 0.55,
                   }))
                   return
                 }
 
-                const bounds = event.currentTarget.getBoundingClientRect()
+                if (event.pointerType !== 'mouse') return
+                const card = event.currentTarget.querySelector('.photo-preview-card')
+                if (!card) return
+                const bounds = card.getBoundingClientRect()
+                if (!bounds.width || !bounds.height) return
                 const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
                 const vertical = (event.clientY - bounds.top) / bounds.height - 0.5
-                setPreviewRotation({ x: -vertical * 24, y: horizontal * 24 })
+                setPreviewRotation({
+                  x: Math.max(-22, Math.min(22, -vertical * 44)),
+                  y: Math.max(-22, Math.min(22, horizontal * 44)),
+                })
               }}
-              onPointerUp={() => {
+              onPointerUp={event => {
+                if (dragPosition.current?.pointerId !== event.pointerId) return
                 dragPosition.current = null
+                setIsPreviewDragging(false)
+                const bounds = event.currentTarget.getBoundingClientRect()
+                if (
+                  event.clientX < bounds.left || event.clientX > bounds.right ||
+                  event.clientY < bounds.top || event.clientY > bounds.bottom
+                ) setPreviewRotation({ x: 0, y: 0 })
               }}
-              onPointerCancel={() => {
+              onPointerCancel={event => {
+                if (dragPosition.current?.pointerId !== event.pointerId) return
                 dragPosition.current = null
+                setIsPreviewDragging(false)
                 setPreviewRotation({ x: 0, y: 0 })
               }}
               onPointerLeave={() => {
@@ -661,7 +748,7 @@ export default function About() {
               <div
                 className="photo-preview-card"
                 style={{
-                  transform: `perspective(1000px) rotateX(${previewRotation.x}deg) rotateY(${previewRotation.y}deg)`,
+                  transform: `rotateX(${previewRotation.x}deg) rotateY(${previewRotation.y}deg)`,
                 }}
               >
                 <img src={previewPhoto.src} alt={previewPhoto.alt} draggable={false} />
@@ -669,7 +756,7 @@ export default function About() {
               </div>
               <figcaption>{previewPhoto.label}</figcaption>
             </figure>
-            <p className="photo-preview-hint">Move over or drag the photo to rotate it in 3D.</p>
+            <p className="photo-preview-hint">Move over to tilt, or drag horizontally to spin the photo.</p>
           </div>
         </div>,
         document.body,
