@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 
 type CursorMode = 'default' | 'link' | 'button' | 'text-field' | 'control' | 'draggable'
 

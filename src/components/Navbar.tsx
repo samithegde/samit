@@ -3,11 +3,11 @@ import { NavLink } from 'react-router-dom'
 import { handleArrowKeyNavigation } from '../utils/arrowKeyNavigation'
 
 const links = [
-  { to: '/',         label: 'Home'     },
-  { to: '/about',    label: 'About'    },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
-  { to: '/blog',     label: 'Blog'     },
-  { to: '/contact',  label: 'Contact'  },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
@@ -16,14 +16,10 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-
-        {/* Logo */}
-        <NavLink to="/" className="site-brand">
-          <span className="wing" style={{ fontSize: 14, color: 'var(--tan)' }}>ò</span>
-          <span className="site-logo" role="img" aria-label="logo" />
+        <NavLink to="/" className="site-brand" aria-label="Samit Hegde home">
+          <span className="site-logo" aria-hidden="true" />
         </NavLink>
 
-        {/* Desktop nav */}
         <nav className="desktop-nav" onKeyDown={handleArrowKeyNavigation} aria-label="Main navigation">
           {links.map(({ to, label }) => (
             <NavLink
@@ -37,20 +33,20 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setOpen(o => !o)}
+          type="button"
+          onClick={() => setOpen(isOpen => !isOpen)}
           className="mobile-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-controls="mobile-navigation"
           aria-expanded={open}
         >
-          <span className="wing">✉</span>
+          {open ? 'Close' : 'Menu'}
         </button>
       </div>
 
-      {/* Mobile dropdown */}
       {open && (
-        <nav aria-label="Mobile navigation" onKeyDown={handleArrowKeyNavigation} className="mobile-nav">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" onKeyDown={handleArrowKeyNavigation} className="mobile-nav">
           {links.map(({ to, label }) => (
             <NavLink
               key={to}

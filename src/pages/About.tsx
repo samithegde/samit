@@ -179,11 +179,11 @@ const certifications = [
 ]
 
 const photoWall = [
-  { src: '/photowall/Hack404%20Web.jpg', alt: 'Samit with the Hack404 team', label: 'IMG_02.jpg' },
-  { src: '/photowall/img%203.jpg', alt: 'Samit at an event with other attendees', label: 'IMG_03.jpg' },
-  { src: '/photowall/jamhacks.png', alt: 'Samit holding an award at JAMHacks', label: 'IMG_04.jpg' },
-  { src: '/photowall/service%20award.jpg', alt: 'Samit receiving the Ontario Volunteer Service Award', label: 'IMG_05.jpg' },
-  { src: '/photowall/missing.jpg', alt: 'Samit working on a robotics competition robot', label: 'IMG_01.jpg' },
+  { src: '/photowall/optimized/Hack404-Web.webp', alt: 'Samit with the Hack404 team', label: 'IMG_02.jpg' },
+  { src: '/photowall/optimized/img-3.webp', alt: 'Samit at an event with other attendees', label: 'IMG_03.jpg' },
+  { src: '/photowall/optimized/jamhacks.webp', alt: 'Samit holding an award at JAMHacks', label: 'IMG_04.jpg' },
+  { src: '/photowall/optimized/service-award.webp', alt: 'Samit receiving the Ontario Volunteer Service Award', label: 'IMG_05.jpg' },
+  { src: '/photowall/optimized/missing.webp', alt: 'Samit working on a robotics competition robot', label: 'IMG_01.jpg' },
 ] as const
 
 const skills = [

@@ -1,10 +1,10 @@
-import { NavLink, useLocation } from 'react-router-dom'
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { handleArrowKeyNavigation } from '../utils/arrowKeyNavigation'
 import SakuraScene from '../components/SakuraScene'
 
-type LayerOffset = { x: number; y: number }
-type ActiveDrag = { key: string; pointerId: number; startX: number; startY: number; offset: LayerOffset }
+type ActiveDrag = { pointerId: number; startX: number; startY: number }
+const heroLayerSelector = ':scope > .hero-shadow-back, :scope > .hero-shadow-mid, :scope > .hero-front, :scope > .hero-shadow-lower, :scope > .hero-shadow-lowest'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -15,11 +15,8 @@ const links = [
 ]
 
 export default function Home() {
-  const { pathname } = useLocation()
   const [date, setDate] = useState(() => new Date())
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
-  const [layerOffsets, setLayerOffsets] = useState<Record<string, LayerOffset>>({})
+  const [selectedIndex, setSelectedIndex] = useState(0)
   const [draggingKey, setDraggingKey] = useState<string | null>(null)
   const [hasInteracted, setHasInteracted] = useState(false)
   const activeDrag = useRef<ActiveDrag | null>(null)
@@ -27,16 +24,14 @@ export default function Home() {
     let intervalId: number | undefined
     const timeoutId = window.setTimeout(() => {
       setDate(new Date())
-      intervalId = window.setInterval(() => setDate(new Date()), 60_000)
-    }, 60_000 - (Date.now() % 60_000))
+      intervalId = window.setInterval(() => setDate(new Date()), 1000)
+    }, 1000 - (Date.now() % 1000))
 
     return () => {
       window.clearTimeout(timeoutId)
       if (intervalId !== undefined) window.clearInterval(intervalId)
     }
   }, [])
-  const activeIndex = Math.max(0, links.findIndex(({ to }) => to === pathname))
-  const selectedIndex = hoveredIndex ?? focusedIndex ?? activeIndex
   const torontoDate = date.toLocaleDateString('en-US', {
     timeZone: 'America/Toronto',
     month: 'long',
@@ -47,6 +42,7 @@ export default function Home() {
     timeZone: 'America/Toronto',
     hour: 'numeric',
     minute: '2-digit',
+    second: '2-digit',
   })
   const torontoTimeZoneName = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Toronto',
@@ -57,29 +53,57 @@ export default function Home() {
   const formattedDate = `${torontoDate} in Toronto, Ontario`
   const formattedTimeWithOffset = `${formattedTime} (${torontoUtcOffset})`
   const accessibleDate = `${formattedDate}, ${formattedTimeWithOffset}`
-  let dateCharacterIndex = 0
-  const dateLines = [formattedDate, formattedTimeWithOffset].map((line) => line.split(' ').map((word) => ({
-    characters: Array.from(word).map((character) => ({
-      character,
-      index: dateCharacterIndex++,
-    })),
-  })))
   const dateTime = date.toISOString()
 
-  const renderLayer = (key: string, className: string) => {
-    const offset = layerOffsets[key] ?? { x: 0, y: 0 }
-    const style = { '--drag-x': `${offset.x}px`, '--drag-y': `${offset.y}px` } as CSSProperties
+  const moveBackgroundGradient = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const normalizedX = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5))
+    const normalizedY = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5))
+    const x = normalizedX * 110
+    const y = normalizedY * 80
+    event.currentTarget.style.setProperty('--gradient-shift-x', `${x.toFixed(1)}px`)
+    event.currentTarget.style.setProperty('--gradient-shift-y', `${y.toFixed(1)}px`)
+  }
 
+  const resetBackgroundGradient = (event: ReactPointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--gradient-shift-x', '0px')
+    event.currentTarget.style.setProperty('--gradient-shift-y', '0px')
+  }
+
+  const resetHeroLayerMotion = (heading: HTMLElement) => {
+    heading.querySelectorAll<HTMLElement>(heroLayerSelector).forEach(layer => {
+      layer.style.setProperty('--hover-x', '0px')
+      layer.style.setProperty('--hover-y', '0px')
+    })
+  }
+
+  const moveHeroLayers = (event: ReactPointerEvent<HTMLHeadingElement>) => {
+    if (event.pointerType === 'touch' || event.currentTarget.classList.contains('is-dragging')) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    const layers = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(heroLayerSelector))
+
+    layers.forEach((layer, index) => {
+      const depth = index - (layers.length - 1) / 2
+      layer.style.setProperty('--hover-x', `${(-x * depth * 12).toFixed(1)}px`)
+      layer.style.setProperty('--hover-y', `${(-y * depth * 8).toFixed(1)}px`)
+    })
+  }
+
+  const renderLayer = (key: string, className: string) => {
     const startDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
-      if (event.button !== 0) return
+      if (event.pointerType === 'touch' || event.button !== 0) return
       event.preventDefault()
+      if (event.currentTarget.parentElement instanceof HTMLElement) {
+        resetHeroLayerMotion(event.currentTarget.parentElement)
+      }
       event.currentTarget.setPointerCapture(event.pointerId)
       activeDrag.current = {
-        key,
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
-        offset,
       }
       setHasInteracted(true)
       setDraggingKey(key)
@@ -88,20 +112,16 @@ export default function Home() {
     const moveDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
       const drag = activeDrag.current
       if (!drag || drag.pointerId !== event.pointerId) return
-      setLayerOffsets((current) => ({
-        ...current,
-        [key]: {
-          x: drag.offset.x + event.clientX - drag.startX,
-          y: drag.offset.y + event.clientY - drag.startY,
-        },
-      }))
+      event.currentTarget.style.setProperty('--drag-x', `${event.clientX - drag.startX}px`)
+      event.currentTarget.style.setProperty('--drag-y', `${event.clientY - drag.startY}px`)
     }
 
     const endDrag = (event: ReactPointerEvent<HTMLSpanElement>) => {
       if (activeDrag.current?.pointerId !== event.pointerId) return
       activeDrag.current = null
+      event.currentTarget.style.setProperty('--drag-x', '0px')
+      event.currentTarget.style.setProperty('--drag-y', '0px')
       setDraggingKey(null)
-      setLayerOffsets((current) => ({ ...current, [key]: { x: 0, y: 0 } }))
     }
 
     return (
@@ -109,7 +129,6 @@ export default function Home() {
         key={key}
         className={className}
         aria-hidden="true"
-        style={style}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
@@ -121,32 +140,26 @@ export default function Home() {
   }
 
   return (
-    <main className="home-page">
+    <main className="home-page" onPointerMove={moveBackgroundGradient} onPointerLeave={resetBackgroundGradient}>
       <SakuraScene />
       <header className="home-topline">
         <NavLink to="/" className="home-mark">Home <span aria-hidden="true">⟶</span></NavLink>
         <time className="date-label" dateTime={dateTime} aria-label={accessibleDate}>
           <span className="date-text" aria-hidden="true">
-            {dateLines.map((words, lineIndex) => (
-              <span className="date-line" key={lineIndex === 0 ? 'date' : formattedTimeWithOffset}>
-                {words.map(({ characters }, wordIndex) => (
-                  <Fragment key={wordIndex}>
-                    <span className="date-word">
-                      {characters.map(({ character, index }) => (
-                        <span className="date-character" key={`${character}-${index}`} style={{ animationDelay: `${index * 18}ms` }}>{character}</span>
-                      ))}
-                    </span>
-                    {wordIndex < words.length - 1 ? ' ' : null}
-                  </Fragment>
-                ))}
-              </span>
-            ))}
+            <span className="date-line">{formattedDate}</span>
+            <span className="date-line">{formattedTimeWithOffset}</span>
           </span>
         </time>
       </header>
 
       <section className="home-hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" className={`hero-name${draggingKey ? ' is-dragging' : ''}${hasInteracted ? ' has-interacted' : ''}`} aria-label="Samit Hegde">
+        <h1
+          id="hero-title"
+          className={`hero-name${draggingKey ? ' is-dragging' : ''}${hasInteracted ? ' has-interacted' : ''}`}
+          aria-label="Samit Hegde"
+          onPointerMove={moveHeroLayers}
+          onPointerLeave={event => resetHeroLayerMotion(event.currentTarget)}
+        >
           {renderLayer('back', 'hero-shadow hero-shadow-back')}
           {renderLayer('mid', 'hero-shadow hero-shadow-mid')}
           {renderLayer('front', 'hero-front')}
@@ -154,7 +167,7 @@ export default function Home() {
           {renderLayer('lowest', 'hero-shadow hero-shadow-back hero-shadow-lowest')}
           <span className="hero-dots" aria-hidden="true"><i /><i /><i /></span>
         </h1>
-        <p className="home-intro">Student at STL CHS. Software engineer, designer, musician. I make things that live on the internet.</p>
+        <p className="home-intro" style={{ fontSize: '1.3rem' }}>Student at St. Theresa of Lisieux CHS, programmer, designer, musician, director.</p>
       </section>
 
       <nav className="home-nav" aria-label="Main navigation" onKeyDown={handleArrowKeyNavigation}>
@@ -173,10 +186,8 @@ export default function Home() {
             className={({ isActive }) =>
               `home-nav-link${isActive ? ' is-active' : ''}${selectedIndex === index ? ' is-highlighted' : ''}`
             }
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-            onFocus={() => setFocusedIndex(index)}
-            onBlur={() => setFocusedIndex(null)}
+            onMouseEnter={() => setSelectedIndex(index)}
+            onFocus={() => setSelectedIndex(index)}
           >
             {label}
           </NavLink>

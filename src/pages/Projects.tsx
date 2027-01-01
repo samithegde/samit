@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { useFadeIn } from '../hooks/useFadeIn'
 
 interface Project {
@@ -11,41 +10,36 @@ interface Project {
   itch?: string
   soundtrack?: string
   submission?: string
-  icon: string
 }
 
 const projects: Project[] = [
   {
     name: 'Clarity',
-    description: 'Your personal AI guide to the digital world | Best Developer Tool JAMHacks 10',
+    description: 'An AI guide to the digital world, built with Electron and React. Awarded Best Developer Tool at JAMHacks 10.',
     tags: ['Electron', 'React', 'Hackathon'],
     github: 'https://github.com/samithegde/clarity',
     devpost: 'https://devpost.com/software/clarity-evbi9r',
-    icon: '✦',
   },
   {
     name: 'Hack404',
-    description: 'Official website for Hack404, a student-run hackathon. Worked on applications, participant portal, etc.',
+    description: 'Official website for a student-run hackathon, including application and participant portal work.',
     tags: ['Next.js', 'TypeScript', 'Hackathon'],
     live: 'https://hack404.dev/',
     github: 'https://github.com/PowerUnitYouthOrganization/hack404-2025',
-    icon: 'ò',
   },
   {
     name: 'Undertale: Last Chance',
-    description: 'A fan-made Undertale prequel featuring bullet-hell boss battles and choices that shape the ending.',
+    description: 'A fan-made Undertale prequel with bullet-hell boss battles and choices that shape the ending.',
     tags: ['Unity', 'C#', 'Game'],
     itch: 'https://ssrrules.itch.io/ulc',
     soundtrack: 'https://untitled.stream/library/project/KXX8qWpLuVD2q2xPbJiHc',
-    icon: '\u2726',
   },
   {
     name: 'Cibo',
-    description: 'A food discovery app for finding restaurants, tracking dishes, and exploring new cuisines.',
+    description: 'A food discovery app for finding places to eat, tracking dishes, and exploring new cuisines.',
     tags: ['React Native', 'Expo', 'AI'],
     github: 'https://github.com/RandomPerson5571/HackTheSkies',
     devpost: 'https://devpost.com/software/cibo-otdzbr',
-    icon: '\u2726',
   },
   {
     name: 'Signify',
@@ -53,22 +47,19 @@ const projects: Project[] = [
     tags: ['Accessibility', 'Computer Vision', 'AI'],
     github: 'https://github.com/samithegde/signify',
     submission: 'https://hack-hub-base44.base44.app/SubmissionDetail?id=6a8a17fa1145c17b5dda5c10',
-    icon: '\u2726',
   },
-  {
+  /*{
     name: 'Memordle',
-    description: 'Colours flash for half a second, then vanish into memory.',
+    description: 'Colours flash for half a second, then vanish from view.',
     tags: ['Vite', 'TypeScript', 'HTML'],
     live: 'https://memordle.vercel.app/',
-    icon: '✦',
-  },
+  },*/
   {
     name: 'SillyMouse',
     description: 'A fun and interactive mouse tester, optimized for the Logitech G502.',
     tags: ['React', 'TypeScript', 'Game'],
     live: 'https://sillymouse.vercel.app/',
     github: 'https://github.com/samithegde/mouse',
-    icon: 'Ó',
   },
   {
     name: 'Chorely',
@@ -76,15 +67,13 @@ const projects: Project[] = [
     tags: ['React', 'Hackathon', 'App'],
     github: 'https://github.com/samithegde/chorely',
     devpost: 'https://devpost.com/software/chorely-youth-freelancing',
-    icon: '✦',
   },
-  {
+  /*{
     name: 'Snak3d',
     description: 'A simple 3D Snake game using the Three.js 3D library.',
     tags: ['JavaScript', 'Game', '3D'],
     live: 'https://samithegde.github.io/snak3d',
     github: 'https://github.com/samithegde/snak3d',
-    icon: 'ò',
   },
   {
     name: 'GradeStats',
@@ -92,28 +81,15 @@ const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Tool'],
     github: 'https://github.com/samithegde/GradeStats',
     live: 'https://samithegde.github.io/GradeStats/',
-    icon: 'Ó',
-  },
+  },*/
 ]
 
 export default function Projects() {
   useFadeIn()
-  const [clock, setClock] = useState(() => new Date())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setClock(new Date()), 30_000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  const departureTime = (index: number) => {
-    const date = new Date(clock)
-    date.setMinutes(Math.ceil((date.getMinutes() + 1) / 10) * 10 + index * 10, 0, 0)
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
-  }
 
   return (
     <main className="editorial-page projects-page">
-      <section className="airport-hall fade-item" data-delay="0.06" aria-label="Project departures board">
+      <section className="airport-hall fade-item" data-delay="0.06" aria-labelledby="projects-title">
         <div className="departure-board">
           <div className="departure-board-screen">
             <div className="departure-board-heading">
@@ -121,22 +97,17 @@ export default function Projects() {
                 <svg className="departure-plane" viewBox="0 0 32 32" aria-hidden="true">
                   <path d="M3 17.5 29 5l-8.5 23-4.2-8.4L3 17.5Zm13.3 2.1 8.5-9.2" />
                 </svg>
-                <h2>DEPARTURES</h2>
+                <h1 id="projects-title">PROJECTS</h1>
               </div>
-              <time className="departure-clock" dateTime={clock.toISOString()}>
-                {clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
-              </time>
             </div>
             <div className="departure-table-wrap">
               <div className="departure-table-head" aria-hidden="true">
-                <span>TIME</span>
-                <span>TO</span>
-                <span>FLIGHT</span>
-                <span>GATE</span>
-                <span>STATUS</span>
+                <span>PROJECT</span>
+                <span>BUILT WITH</span>
+                <span>LINKS</span>
               </div>
               <div className="project-list">
-                {projects.map(({ name, description, tags, github, devpost, live, itch, soundtrack, submission, icon }, index) => {
+                {projects.map(({ name, description, tags, github, devpost, live, itch, soundtrack, submission }) => {
                   const links = [
                     github && { label: 'GitHub', href: github },
                     devpost && { label: 'Devpost', href: devpost },
@@ -145,34 +116,30 @@ export default function Projects() {
                     soundtrack && { label: 'Soundtrack', href: soundtrack },
                     live && { label: 'Live', href: live },
                   ].filter((link): link is { label: string; href: string } => Boolean(link))
-                  const flightCode = tags[0].toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)
 
                   return (
                     <article
                       key={name}
-                      className={`project-row project-row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} fade-item`}
-                      data-delay={String(Math.min(0.04 + index * 0.025, 0.25))}
+                      className={`project-row project-row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     >
-                      <time className="project-time">{departureTime(index)}</time>
                       <div className="project-destination">
-                        <h3>
-                          <span className="wing project-icon" aria-hidden="true">{icon}</span>
-                          {name}
-                        </h3>
+                        <h2>{name}</h2>
                         <p className="project-description">{description}</p>
                       </div>
-                      <span className="project-flight">{flightCode} {String(100 + index * 17).padStart(3, '0')}</span>
-                      <div className="project-tags">
-                        {tags.slice(1).map(tag => <span key={tag} className="tag">{tag}</span>)}
+                      <div className="project-stack">
+                        <span className="project-field-label">Built with</span>
+                        <ul className="project-tags" aria-label={`${name} technology stack`}>
+                          {tags.map(tag => <li key={tag} className="tag">{tag}</li>)}
+                        </ul>
                       </div>
-                      <div className="project-links">
-                        <span className="project-status">ON TIME</span>
+                      <nav className="project-links" aria-label={`${name} project links`}>
+                        <span className="project-field-label">Links</span>
                         {links.map(({ label, href }) => (
                           <a key={label} href={href} className="ext-link" target="_blank" rel="noreferrer">
                             {label}<span aria-hidden="true">↗</span>
                           </a>
                         ))}
-                      </div>
+                      </nav>
                     </article>
                   )
                 })}

@@ -348,14 +348,13 @@ export default function ThemePicker() {
         Jukebox
       </button>
       {isOpen && (
-        <div className="theme-menu" role="menu" aria-label="Choose a color theme">
+        <div className="theme-menu" id="theme-menu" role="group" aria-label="Choose a color theme">
           <p className="theme-menu-title">Color theme</p>
           {themes.map(option => (
             <button
               key={option.id}
               type="button"
-              role="menuitemradio"
-              aria-checked={theme === option.id}
+              aria-pressed={theme === option.id}
               className={`theme-option${theme === option.id ? ' is-selected' : ''}`}
               onClick={() => {
                 setTheme(option.id)
@@ -376,7 +375,7 @@ export default function ThemePicker() {
         type="button"
         className="theme-toggle"
         aria-label="Choose color theme"
-        aria-haspopup="menu"
+        aria-controls="theme-menu"
         aria-expanded={isOpen}
         onClick={() => {
           setIsJukeboxOpen(false)
